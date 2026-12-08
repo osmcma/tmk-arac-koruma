@@ -709,28 +709,35 @@
       color: var(--text-muted);
     }
 
-    /* Öncesi / Sonrası & Katman Karşılaştırma Bandı */
-    .compare-band {
-      background: var(--bg-card);
+    /* Kaymalı Teknik & Garanti Rehberi Bandı */
+    .guide-band {
+      background: linear-gradient(165deg, rgba(220, 38, 38, 0.12), var(--bg-card) 38%, #0e0c12);
       border: 1.5px solid rgba(239, 68, 68, 0.72);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 32px;
       animation: neonFramePulse 3.2s ease-in-out infinite;
     }
 
-    .compare-tabs {
+    .guide-toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 26px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .compare-tab {
-      background: rgba(9, 9, 11, 0.75);
+    .guide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .guide-tab {
+      background: rgba(9, 9, 11, 0.78);
       color: var(--text-muted);
       border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 9px 20px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
@@ -739,8 +746,8 @@
       transition: all 0.3s var(--ease-bounce);
     }
 
-    .compare-tab.active,
-    .compare-tab:hover {
+    .guide-tab.active,
+    .guide-tab:hover {
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       border-color: #ff5252;
@@ -748,104 +755,187 @@
       transform: translateY(-2px);
     }
 
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+    .guide-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .compare-card {
-      position: relative;
-      border-radius: 18px;
-      padding: 24px;
-      background: rgba(9, 9, 11, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .guide-arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.85);
+      color: #fca5a5;
+      border: 1.5px solid rgba(239, 68, 68, 0.65);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.28s var(--ease-bounce);
+      font-family: inherit;
+    }
+
+    .guide-arrow-btn:hover {
+      background: var(--red-main);
+      color: #fff;
+      border-color: #ff5252;
+      box-shadow: 0 0 20px var(--red-neon);
+      transform: scale(1.07);
+    }
+
+    .guide-carousel {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(239, 68, 68, 0.65) rgba(9, 9, 11, 0.6);
+    }
+
+    .guide-carousel::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .guide-carousel::-webkit-scrollbar-track {
+      background: rgba(9, 9, 11, 0.65);
+      border-radius: 999px;
+    }
+
+    .guide-carousel::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #b91c1c, #ef4444);
+      border-radius: 999px;
+    }
+
+    .guide-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      background: rgba(9, 9, 11, 0.82);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      border-radius: 20px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transition: transform 0.35s var(--ease-bounce), border-color 0.3s ease, box-shadow 0.35s ease;
+      gap: 20px;
     }
 
-    .compare-card.after-card {
-      border-color: rgba(239, 68, 68, 0.75);
-      box-shadow: 0 0 24px rgba(220, 38, 38, 0.25);
+    .guide-slide-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .compare-card:hover {
-      transform: translateY(-5px);
+    .guide-slide-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-top: 6px;
     }
 
-    .compare-badge {
-      align-self: flex-start;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-
-    .before-badge {
-      background: rgba(161, 161, 170, 0.14);
+    .guide-slide-lead {
       color: #d4d4d8;
-      border: 1px solid rgba(161, 161, 170, 0.3);
+      font-size: 0.96rem;
+      line-height: 1.65;
     }
 
-    .after-badge {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.65);
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    .guide-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
-    .compare-card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .compare-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .metric-list {
+    .guide-box {
+      background: rgba(19, 17, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 4px;
     }
 
-    .metric-row {
+    .guide-box.accent-box {
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: inset 0 0 24px rgba(220, 38, 38, 0.1);
+    }
+
+    .guide-box h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    .guide-box p {
+      font-size: 0.9rem;
+      color: #d4d4d8;
+      line-height: 1.6;
+    }
+
+    .guide-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 9px;
     }
 
-    .metric-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
+    .guide-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.9rem;
       color: #e4e4e7;
+      line-height: 1.55;
     }
 
-    .metric-track {
-      width: 100%;
-      height: 8px;
+    .guide-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .guide-note-banner {
+      background: rgba(220, 38, 38, 0.11);
+      border-left: 3px solid #ef4444;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      color: #e4e4e7;
+      line-height: 1.6;
+    }
+
+    .guide-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .guide-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: all 0.28s var(--ease-bounce);
     }
 
-    .metric-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: #71717a;
-      transition: width 0.65s var(--ease-smooth);
-    }
-
-    .after-card .metric-fill {
-      background: linear-gradient(90deg, #b91c1c, #ef4444, #f97316);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+    .guide-dot.active {
+      width: 28px;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      box-shadow: 0 0 14px var(--red-neon);
     }
 
     /* About & Features */
@@ -1387,7 +1477,7 @@
       .dual-car-card,
       .warranty-box,
       .contact-panel,
-      .compare-band,
+      .guide-band,
       .flip-card-inner {
         animation: none;
         transition: none;
@@ -1396,7 +1486,7 @@
 
     @media (max-width: 900px) {
       .about-box,
-      .compare-grid {
+      .guide-columns {
         grid-template-columns: 1fr;
       }
       .warranty-form {
@@ -1417,6 +1507,12 @@
       }
       .flip-front .product-img-box {
         height: 310px;
+      }
+      .guide-band {
+        padding: 22px 16px;
+      }
+      .guide-slide {
+        padding: 20px 16px;
       }
       .nav-links, .nav-actions {
         display: none;
@@ -1536,25 +1632,155 @@
     </div>
   </section>
 
-  <!-- ÖNCESİ / SONRASI & KATMAN KARŞILAŞTIRMA BANDI -->
-  <section id="karsilastirma">
+  <!-- KAYMALI TEKNİK & GARANTİ REHBERİ BANDI -->
+  <section id="teknik-rehber">
     <div class="section-header reveal">
-      <span class="pill">UYGULAMA FARKI</span>
-      <h2>Uygulama Öncesi ve Sonrası</h2>
-      <p>Korunmasız yüzey ve camlarla TMK uygulamaları arasındaki parlaklık, darbe ve ısı farkını inceleyin.</p>
+      <span class="pill">TEKNİK BİLGİLENDİRME</span>
+      <h2>Amerikan Ashland Yapıştırıcı ile Diğer Yapıştırıcılar Arasındaki Fark Nedir?</h2>
+      <p>Kartları yana kaydırarak veya sekmelerden seçerek yapıştırıcı teknolojisi ve garanti belgesinin önemini inceleyin.</p>
     </div>
 
-    <div class="compare-band reveal">
-      <div class="compare-tabs" role="tablist">
-        <button type="button" class="compare-tab active" data-mode="ppf" onclick="switchCompareMode('ppf', this)">
-          ✦ PPF Boya Koruma (Parlaklık &amp; Kalkan)
-        </button>
-        <button type="button" class="compare-tab" data-mode="film" onclick="switchCompareMode('film', this)">
-          ☀ Cam Filmi (Koyuluk &amp; Isı/UV Yalıtımı)
-        </button>
+    <div class="guide-band reveal">
+      <div class="guide-toolbar">
+        <div class="guide-tabs" role="tablist">
+          <button type="button" class="guide-tab active" data-slide="0" onclick="goToGuideSlide(0)">
+            ✦ Amerikan Ashland Yapıştırıcı Farkı
+          </button>
+          <button type="button" class="guide-tab" data-slide="1" onclick="goToGuideSlide(1)">
+            🛡 PPF'de Garanti Belgesinin Önemi
+          </button>
+        </div>
+
+        <div class="guide-nav-controls">
+          <button type="button" class="guide-arrow-btn" onclick="stepGuideSlide(-1)" aria-label="Önceki kart">‹</button>
+          <button type="button" class="guide-arrow-btn" onclick="stepGuideSlide(1)" aria-label="Sonraki kart">›</button>
+        </div>
       </div>
 
-      <div class="compare-grid" id="compareGrid"></div>
+      <div class="guide-carousel" id="guideCarousel">
+        <!-- SLAYT 1: AMERİKAN ASHLAND YAPIŞTIRICI -->
+        <article class="guide-slide">
+          <div class="guide-slide-top">
+            <div>
+              <span class="pill">YAPIŞTIRICI TEKNOLOJİSİ • 1 / 2</span>
+              <h3 class="guide-slide-title">Amerikan Ashland Yapıştırıcı ile Diğer Yapıştırıcılar Arasındaki Fark Nedir?</h3>
+            </div>
+          </div>
+
+          <p class="guide-slide-lead">
+            <strong>Ashland Yapıştırıcının Öne Çıkan Özellikleri:</strong> PPF'de kullanılan ürünün gerçekten uygun bir Ashland formülasyonu olması durumunda şu avantajlar hedeflenebilir:
+          </p>
+
+          <div class="guide-columns">
+            <div class="guide-box accent-box">
+              <h4>Ashland Yapıştırıcı Avantajları</h4>
+              <ul class="guide-list">
+                <li><strong>Dengeli yapışma gücü:</strong> Yapıştırıcının ilk tutunma, nihai tutunma ve iç dayanım değerleri arasında denge kurulması amaçlanır.</li>
+                <li><strong>Optik şeffaflık:</strong> Film altında bulanıklık veya görüntü bozukluğu oluşmasının önüne geçilmesine yardımcı olur.</li>
+                <li><strong>Uzun süreli dayanım:</strong> Sıcaklık, nem, UV ışınları ve farklı çevresel koşullara karşı performansını korumayı hedefler.</li>
+                <li><strong>Kenar kalkmalarına karşı direnç:</strong> Özellikle kıvrımlı yüzeylerde filmin kenarlarından ayrılma riskini azaltmaya yardımcı olur.</li>
+                <li><strong>Kabarcık ve katman ayrılması riskinin azaltılması:</strong> Doğru üretim ve uygulamayla birlikte film altında hava kanalı, yapışma kaybı ve katman ayrılması gibi sorunların azalmasına katkı sağlar.</li>
+                <li><strong>Kontrollü söküm:</strong> Kaliteli bir PPF yapıştırıcısı, film kullanım ömrünü tamamladığında yüzeyde yoğun yapışkan kalıntısı bırakmadan sökülebilmelidir.</li>
+                <li><strong>Uygulama kolaylığı:</strong> Filmin montaj sırasında konumlandırılabilmesi ve yüzeye dengeli şekilde yayılması profesyonel uygulamayı kolaylaştırır.</li>
+              </ul>
+            </div>
+
+            <div class="guide-box">
+              <h4>Standart veya Kalitesi Belirsiz Yapıştırıcılardan Farkı</h4>
+              <p>Kalitesi ve üreticisi doğrulanamayan yapıştırıcılarda zaman içerisinde şu problemler görülebilir:</p>
+              <ul class="guide-list">
+                <li>Film kenarlarının kalkması</li>
+                <li>Filmin yüzeyden erken ayrılması</li>
+                <li>Yapıştırıcı izlerinin görünür hâle gelmesi</li>
+                <li>Film altında bulanıklık veya dalgalanma</li>
+                <li>Sıcak havalarda yapıştırıcının akması</li>
+                <li>Soğuk havalarda yapışma gücünün azalması</li>
+                <li>Söküm sırasında araç üzerinde yoğun kalıntı oluşması</li>
+                <li>Vernik veya sonradan boyanmış yüzeylerin zarar görmesi</li>
+                <li>Filmin sararmasıyla birlikte yapıştırıcı tabakasının görüntüyü bozması</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="guide-box">
+            <h4>Çok Güçlü Yapıştırıcı Her Zaman Daha İyi Değildir</h4>
+            <p>
+              Ancak Ashland markasının kullanılması, filmin bütün bu sorunlardan kesinlikle etkilenmeyeceği anlamına gelmez. Film tabakası, üst kaplama, yapıştırıcının kalınlığı, laminasyon kalitesi, saklama koşulları ve uygulama işçiliği de sonucu doğrudan etkiler.
+            </p>
+            <p>
+              PPF uygulamasında amaç, mümkün olan en güçlü yapıştırıcıyı kullanmak değildir. Yapıştırıcının araç yüzeyine yeterli düzeyde tutunması ancak gerektiğinde kontrollü şekilde sökülebilmesi gerekir.
+            </p>
+            <p><strong>Aşırı agresif bir yapıştırıcı:</strong></p>
+            <ul class="guide-list">
+              <li>Uygulama sırasında filmin konumlandırılmasını zorlaştırabilir.</li>
+              <li>Söküm sırasında yoğun kalıntı bırakabilir.</li>
+              <li>Sonradan boyanmış veya verniği zayıf yüzeylerde hasar riskini artırabilir.</li>
+            </ul>
+            <p>
+              Bu nedenle kaliteli bir PPF yapıştırıcısı; ilk tutunma, nihai yapışma, esneklik, şeffaflık ve sökülebilirlik arasında dengeli bir performans sunmalıdır.
+            </p>
+          </div>
+        </article>
+
+        <!-- SLAYT 2: PPF'DE GARANTİ BELGESİNİN ÖNEMİ -->
+        <article class="guide-slide">
+          <div class="guide-slide-top">
+            <div>
+              <span class="pill">GARANTİ &amp; BELGELENDİRME • 2 / 2</span>
+              <h3 class="guide-slide-title">PPF'de Garanti Belgesinin Önemi Nedir?</h3>
+            </div>
+          </div>
+
+          <p class="guide-slide-lead">
+            <strong>PPF'de Garanti Belgesinin Önemi Nedir?</strong> Uygulanan filmin güvence altına alınması ve olası süreçlerde netlik sağlanması açısından şu başlıklar öne çıkar:
+          </p>
+
+          <div class="guide-columns">
+            <div class="guide-box accent-box">
+              <h4>Garanti Belgesinin Sağladığı Avantajlar</h4>
+              <ul class="guide-list">
+                <li>Filmin orijinalliğinin ve seri numarasının kayıt altına alınmasını sağlar.</li>
+                <li>Garanti süresinin hangi tarihte başladığını gösterir.</li>
+                <li>Sararma, çatlama, kabarcıklanma ve yapışkan ayrılması gibi üretim kaynaklı sorunların kapsamını açıklar.</li>
+                <li>Olası bir problemde hangi uygulama merkezine veya firmaya başvurulacağını belirler.</li>
+                <li>Garanti sürecinde bakım, kontrol veya ürün değişimi şartlarını açıklar.</li>
+                <li>Araç satılırken yapılan PPF uygulamasının belgelenmesine yardımcı olabilir.</li>
+                <li>Üretici, distribütör ve uygulama merkezinin sorumluluklarını netleştirir.</li>
+              </ul>
+            </div>
+
+            <div class="guide-box">
+              <h4>Garanti belgesinde hangi bilgiler bulunmalıdır?</h4>
+              <ul class="guide-list">
+                <li>PPF markası ve ürün modeli</li>
+                <li>Ürünün seri veya rulo numarası</li>
+                <li>Uygulama tarihi</li>
+                <li>Uygulanan araç ve kaporta bölümleri</li>
+                <li>Garanti süresi</li>
+                <li>Garanti kapsamındaki durumlar</li>
+                <li>Garanti dışı durumlar</li>
+                <li>Uygulama merkezinin bilgileri</li>
+                <li>Bakım ve kullanım şartları</li>
+                <li>Fatura veya satış belgesi bilgileri</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="guide-note-banner">
+            <p style="margin-bottom: 10px;">
+              Garanti genellikle kaza, kesik, ağır darbe, yanlış yıkama, uygunsuz kimyasal kullanımı veya kullanıcı kaynaklı hasarları kapsamaz. Bu nedenle yalnızca garanti süresine değil, kapsamına ve istisnalarına da dikkat edilmelidir.
+            </p>
+            <p>
+              Fatura, ürün bilgileri ve yazılı garanti belgesi teslim edilmeden yapılan uygulamalarda, sonradan hak talep etmek ve kullanılan filmi doğrulamak zorlaşabilir.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="guide-dots" id="guideDots">
+        <button type="button" class="guide-dot active" data-dot="0" onclick="goToGuideSlide(0)" aria-label="1. kart"></button>
+        <button type="button" class="guide-dot" data-dot="1" onclick="goToGuideSlide(1)" aria-label="2. kart"></button>
+      </div>
     </div>
   </section>
 
@@ -1759,86 +1985,46 @@
   <script>
     let allProducts = [];
     let currentCategory = 'Tümü';
+    let currentGuideSlide = 0;
 
-    const COMPARE_DATA = {
-      ppf: {
-        before: {
-          title: 'Korunmasız Boya Yüzeyi',
-          desc: 'Taş sıçramaları, ince fırça/çizik izleri ve güneş ışınları zamanla vernik parlaklığını düşürür.',
-          metrics: [
-            { label: 'Yüzey Parlaklığı & Derinlik', value: '%45', width: '45%' },
-            { label: 'Taş & Çizik Direnci', value: '%20', width: '20%' },
-            { label: 'Su İticilik & Temizlik Kolaylığı', value: '%30', width: '30%' }
-          ]
-        },
-        after: {
-          title: 'TMK PPF Kaplama Sonrası',
-          desc: 'Yüksek parlaklık ve kendi kendini yenileyebilen yüzey yapısı ile boyayı taş ve çiziklere karşı kalkanlar.',
-          metrics: [
-            { label: 'Yüzey Parlaklığı & Derinlik', value: '%96', width: '96%' },
-            { label: 'Taş & Çizik Direnci', value: '%94', width: '94%' },
-            { label: 'Su İticilik & Temizlik Kolaylığı', value: '%92', width: '92%' }
-          ]
-        }
-      },
-      film: {
-        before: {
-          title: 'Standart Fabrika Camı',
-          desc: 'Yazın kabin içi çabuk ısınır, doğrudan güneş ışığı göz yorar ve iç mekan döşemeleri yıpranır.',
-          metrics: [
-            { label: 'Isı Yalıtım Konforu', value: '%25', width: '25%' },
-            { label: 'UV Işın Engelleme', value: '%35', width: '35%' },
-            { label: 'Kabin Mahremiyeti & Ton', value: '%15', width: '15%' }
-          ]
-        },
-        after: {
-          title: 'TMK Cam Filmi Uygulaması',
-          desc: 'Kabin ısısını ve zararlı UV ışınlarını belirgin şekilde azaltırken seçilen tona göre net görüş ve şıklık sunar.',
-          metrics: [
-            { label: 'Isı Yalıtım Konforu', value: '%88', width: '88%' },
-            { label: 'UV Işın Engelleme', value: '%99', width: '99%' },
-            { label: 'Kabin Mahremiyeti & Ton', value: '%85', width: '85%' }
-          ]
-        }
-      }
-    };
+    const guideCarousel = document.getElementById('guideCarousel');
 
-    function renderCompare(mode = 'ppf') {
-      const pair = COMPARE_DATA[mode] || COMPARE_DATA.ppf;
-      const grid = document.getElementById('compareGrid');
-
-      const buildMetrics = (metrics) => metrics.map(m => `
-        <div class="metric-row">
-          <div class="metric-label">
-            <span>${escapeHtml(m.label)}</span>
-            <strong>${escapeHtml(m.value)}</strong>
-          </div>
-          <div class="metric-track">
-            <div class="metric-fill" style="width: ${m.width};"></div>
-          </div>
-        </div>
-      `).join('');
-
-      grid.innerHTML = `
-        <div class="compare-card">
-          <span class="compare-badge before-badge">ÖNCESİ</span>
-          <h3>${escapeHtml(pair.before.title)}</h3>
-          <p>${escapeHtml(pair.before.desc)}</p>
-          <div class="metric-list">${buildMetrics(pair.before.metrics)}</div>
-        </div>
-        <div class="compare-card after-card">
-          <span class="compare-badge after-badge">SONRASI</span>
-          <h3>${escapeHtml(pair.after.title)}</h3>
-          <p>${escapeHtml(pair.after.desc)}</p>
-          <div class="metric-list">${buildMetrics(pair.after.metrics)}</div>
-        </div>
-      `;
+    function syncGuideControls(index) {
+      currentGuideSlide = index;
+      document.querySelectorAll('.guide-tab').forEach((tab, idx) => {
+        tab.classList.toggle('active', idx === index);
+      });
+      document.querySelectorAll('.guide-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === index);
+      });
     }
 
-    function switchCompareMode(mode, btnEl) {
-      document.querySelectorAll('.compare-tab').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderCompare(mode);
+    function goToGuideSlide(index) {
+      const slides = guideCarousel ? guideCarousel.querySelectorAll('.guide-slide') : [];
+      if (!slides.length) return;
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      slides[clamped].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      syncGuideControls(clamped);
+    }
+
+    function stepGuideSlide(delta) {
+      const slides = guideCarousel ? guideCarousel.querySelectorAll('.guide-slide') : [];
+      if (!slides.length) return;
+      const next = (currentGuideSlide + delta + slides.length) % slides.length;
+      goToGuideSlide(next);
+    }
+
+    if (guideCarousel) {
+      guideCarousel.addEventListener('scroll', () => {
+        const slides = guideCarousel.querySelectorAll('.guide-slide');
+        if (!slides.length) return;
+        const slideWidth = slides[0].offsetWidth + 24;
+        const idx = slideWidth > 0 ? Math.round(guideCarousel.scrollLeft / slideWidth) : 0;
+        const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        if (clamped !== currentGuideSlide) {
+          syncGuideControls(clamped);
+        }
+      }, { passive: true });
     }
 
     function toggleFaq(btnEl) {
@@ -1854,8 +2040,6 @@
         btnEl.setAttribute('aria-expanded', 'true');
       }
     }
-
-    renderCompare('ppf');
 
     document.getElementById('mobileToggle').addEventListener('click', () => {
       document.getElementById('navLinks').classList.toggle('open');
