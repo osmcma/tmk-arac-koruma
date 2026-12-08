@@ -1,0 +1,30 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Ortam değişkenleri ve gizli anahtarlar
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Log ve geçici dosyalar
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.tmp
+*.temp
+
+# İşletim sistemi ve editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/

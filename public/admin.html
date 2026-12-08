@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMK Araç Koruma | Yönetim Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070508;
+      --bg-surface: #0e0a10;
+      --bg-card: #140e17;
+      --bg-card-elevated: #1b121f;
+      --bg-input: #09060b;
+      --red-main: #dc2626;
+      --red-bright: #ef4444;
+      --red-glow: rgba(220, 38, 38, 0.45);
+      --red-soft: rgba(220, 38, 38, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-red: rgba(239, 68, 68, 0.38);
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.16), transparent 52%),
+        linear-gradient(180deg, #09060c 0%, #070508 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 6, 12, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+
+    .brand-meta strong {
+      display: block;
+      font-size: 0.96rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-meta span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      box-shadow: 0 0 22px var(--red-glow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px var(--red-glow);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-bright);
+      background: var(--red-soft);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 7px 13px;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.24);
+    }
+
+    .login-wrapper {
+      max-width: 440px;
+      margin: 56px auto;
+      background: linear-gradient(160deg, rgba(220, 38, 38, 0.12), var(--bg-card));
+      border: 1px solid var(--border-red);
+      border-radius: 22px;
+      padding: 34px 26px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid var(--border-red);
+      color: #fca5a5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .login-wrapper h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-wrapper p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: #e4e4e7;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+    }
+
+    .textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-card strong {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      border: 1px solid var(--border-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 11px 20px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-red);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      border-color: var(--red-bright);
+      box-shadow: 0 0 18px var(--red-glow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      border: 1px dashed var(--border-red);
+      background: var(--bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .list-item:hover {
+      border-color: var(--border-red);
+      background: var(--bg-card-elevated);
+    }
+
+    .list-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #19111d;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .item-cat-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fca5a5;
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .list-item strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .list-item small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 880px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">TMK</span>
+        <div class="brand-meta">
+          <strong>TMK ARAÇ KORUMA</strong>
+          <span>Yönetim &amp; Garanti Kontrol Merkezi</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/" class="btn btn-outline">← Siteyi Görüntüle</a>
+        <button id="logoutBtn" class="btn btn-danger" style="display:none;" onclick="logout()">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="login-wrapper" id="loginBox">
+      <span class="pill">YÖNETİCİ PANELİ</span>
+      <h2>Yönetici Girişi</h2>
+      <p>.env dosyasında tanımladığın kullanıcı adı ve şifre ile sisteme bağlan.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label>Kullanıcı Adı</label>
+          <input type="text" id="loginUser" class="input" required />
+        </div>
+        <div class="field">
+          <label>Şifre</label>
+          <input type="password" id="loginPass" class="input" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Panele Giriş Yap →</button>
+        <div class="msg" id="loginMsg" style="color:#f87171;"></div>
+      </form>
+    </div>
+
+    <div id="panelArea" style="display:none;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div>
+            <span>YAYINDAKİ ÜRÜN</span>
+            <strong id="statProdCount">0</strong>
+          </div>
+          <div class="stat-badge">📦</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <span>KAYITLI GARANTİ</span>
+            <strong id="statWarrantyCount">0</strong>
+          </div>
+          <div class="stat-badge">🛡</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <span>SİSTEM DURUMU</span>
+            <strong style="color:#34d399; font-size:1.15rem;">AKTİF • TMK</strong>
+          </div>
+          <div class="stat-badge">⚡</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('products', this)">📦 Ürün Yönetimi</button>
+        <button class="tab-btn" onclick="switchTab('warranties', this)">🛡 Garanti Kayıtları</button>
+      </div>
+
+      <div id="tab-products" class="grid-2">
+        <div class="card">
+          <h3>Yeni Ürün Ekle</h3>
+          <form id="productForm">
+            <div class="field">
+              <label>Ürün Adı</label>
+              <input type="text" id="prodTitle" class="input" placeholder="Örn: TMK Ultra Gloss 190 Mikron PPF" required />
+            </div>
+
+            <div class="field">
+              <label>Kategori</label>
+              <select id="prodCategory" class="select">
+                <option value="PPF Ürünleri">PPF Ürünleri</option>
+                <option value="Cam Filmleri">Cam Filmleri</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Ürün Fotoğrafı (Telefon / Bilgisayar Dosyalarından Seç)</label>
+              <input type="file" id="prodImageFile" class="input" accept="image/*" required />
+              <div class="preview-box" id="imagePreview">Fotoğraf önizlemesi burada görünür</div>
+            </div>
+
+            <div class="field">
+              <label>Ürün Açıklaması</label>
+              <textarea id="prodDesc" class="textarea" placeholder="Ürünün özelliklerini, kalınlığını, parlaklık/ısı koruma detaylarını yaz..." required></textarea>
+            </div>
+
+            <button type="submit" id="productSubmitBtn" class="btn btn-primary" style="width:100%;">Ürünü Siteye Ekle</button>
+            <div class="msg" id="productMsg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Yayındaki Ürünler (<span id="prodCount">0</span>)</h3>
+          <div id="adminProductsList">Yükleniyor...</div>
+        </div>
+      </div>
+
+      <div id="tab-warranties" class="grid-2" style="display:none;">
+        <div class="card">
+          <h3>Yeni Garanti Kaydı Oluştur</h3>
+          <form id="warrantyCreateForm">
+            <div class="field">
+              <label>Araç Plakası</label>
+              <input type="text" id="wPlate" class="input" placeholder="01 TMK 01" required />
+            </div>
+            <div class="field">
+              <label>Garanti Numarası</label>
+              <input type="text" id="wCode" class="input" placeholder="TMK-2026-1001" required />
+            </div>
+            <div class="field">
+              <label>Araç Markası</label>
+              <input type="text" id="wBrand" class="input" placeholder="Mercedes-Benz" required />
+            </div>
+            <div class="field">
+              <label>Araç Modeli</label>
+              <input type="text" id="wModel" class="input" placeholder="C200 AMG" required />
+            </div>
+            <div class="field">
+              <label>Uygulanan Ürün</label>
+              <input type="text" id="wProduct" class="input" placeholder="TMK Ultra Gloss PPF Komple" required />
+            </div>
+            <div class="field">
+              <label>Başlangıç Tarihi</label>
+              <input type="date" id="wStart" class="input" required />
+            </div>
+            <div class="field">
+              <label>Bitiş Tarihi</label>
+              <input type="date" id="wEnd" class="input" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Garanti Kaydını Kaydet</button>
+            <div class="msg" id="warrantyMsg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Kayıtlı Garantiler (<span id="wCount">0</span>)</h3>
+          <div id="adminWarrantiesList">Yükleniyor...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let authToken = localStorage.getItem('tmk_admin_token') || '';
+    let selectedImageFile = null;
+    let previewObjectUrl = '';
+
+    if (authToken) {
+      showPanel();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const msgEl = document.getElementById('loginMsg');
+      msgEl.textContent = '';
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!data.success) {
+          msgEl.textContent = data.message;
+          return;
+        }
+        authToken = data.token;
+        localStorage.setItem('tmk_admin_token', authToken);
+        showPanel();
+      } catch (err) {
+        msgEl.textContent = 'Giriş sırasında sunucu hatası oluştu.';
+      }
+    });
+
+    function showPanel() {
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('panelArea').style.display = 'block';
+      document.getElementById('logoutBtn').style.display = 'inline-flex';
+      loadAdminProducts();
+      loadAdminWarranties();
+    }
+
+    function logout() {
+      localStorage.removeItem('tmk_admin_token');
+      authToken = '';
+      location.reload();
+    }
+
+    function switchTab(tab, btnEl) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.getElementById('tab-products').style.display = tab === 'products' ? 'grid' : 'none';
+      document.getElementById('tab-warranties').style.display = tab === 'warranties' ? 'grid' : 'none';
+    }
+
+    function resetImagePreview() {
+      if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = '';
+      }
+      selectedImageFile = null;
+      document.getElementById('imagePreview').innerHTML = 'Fotoğraf önizlemesi burada görünür';
+    }
+
+    document.getElementById('prodImageFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        resetImagePreview();
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        alert('Dosya boyutu 10 MB üzerinde olamaz.');
+        e.target.value = '';
+        resetImagePreview();
+        return;
+      }
+
+      if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+      }
+      selectedImageFile = file;
+      previewObjectUrl = URL.createObjectURL(file);
+      document.getElementById('imagePreview').innerHTML = `<img src="${previewObjectUrl}" alt="Önizleme">`;
+    });
+
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('productMsg');
+      const submitBtn = document.getElementById('productSubmitBtn');
+
+      if (!selectedImageFile) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Lütfen önce telefon veya bilgisayardan bir fotoğraf seçin.';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('title', document.getElementById('prodTitle').value.trim());
+      formData.append('category', document.getElementById('prodCategory').value);
+      formData.append('description', document.getElementById('prodDesc').value.trim());
+      formData.append('image', selectedImageFile);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Cloudinary’ye Yükleniyor...';
+      msgEl.textContent = '';
+
+      try {
+        const res = await fetch('/api/products', {
+          method: 'POST',
+          headers: {
+            'Authorization': authToken
+          },
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          msgEl.style.color = '#34d399';
+          msgEl.textContent = '✅ Ürün ve görseli kalıcı olarak siteye eklendi!';
+          document.getElementById('productForm').reset();
+          resetImagePreview();
+          loadAdminProducts();
+        } else {
+          msgEl.style.color = '#f87171';
+          msgEl.textContent = data.message || 'Ürün eklenemedi.';
+        }
+      } catch (err) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Yükleme sırasında bağlantı hatası oluştu.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Ürünü Siteye Ekle';
+      }
+    });
+
+    async function loadAdminProducts() {
+      const res = await fetch('/api/products');
+      const data = await res.json();
+      const listEl = document.getElementById('adminProductsList');
+      const products = data.products || [];
+      document.getElementById('prodCount').textContent = products.length;
+      document.getElementById('statProdCount').textContent = products.length;
+
+      if (!products.length) {
+        listEl.innerHTML = '<p style="color:var(--text-muted);">Henüz ürün eklenmemiş.</p>';
+        return;
+      }
+
+      listEl.innerHTML = products.map(p => `
+        <div class="list-item">
+          <div class="list-item-left">
+            <img class="thumb" src="${p.image}" alt="${escapeHtml(p.title)}" />
+            <div>
+              <span class="item-cat-tag">${escapeHtml(p.category)}</span>
+              <strong>${escapeHtml(p.title)}</strong>
+              <small>${escapeHtml(p.description.slice(0, 85))}${p.description.length > 85 ? '...' : ''}</small>
+            </div>
+          </div>
+          <button class="btn btn-danger" onclick="deleteProduct('${p._id}')">Sil</button>
+        </div>
+      `).join('');
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Bu ürünü silmek istediğine emin misin?')) return;
+      await fetch(`/api/products/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': authToken }
+      });
+      loadAdminProducts();
+    }
+
+    document.getElementById('warrantyCreateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById('warrantyMsg');
+      const payload = {
+        plate: document.getElementById('wPlate').value.trim(),
+        warrantyCode: document.getElementById('wCode').value.trim(),
+        brand: document.getElementById('wBrand').value.trim(),
+        model: document.getElementById('wModel').value.trim(),
+        productApplied: document.getElementById('wProduct').value.trim(),
+        startDate: document.getElementById('wStart').value,
+        endDate: document.getElementById('wEnd').value
+      };
+
+      const res = await fetch('/api/warranties', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': authToken
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        msgEl.style.color = '#34d399';
+        msgEl.textContent = '✅ Garanti kaydı eklendi!';
+        document.getElementById('warrantyCreateForm').reset();
+        loadAdminWarranties();
+      } else {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = data.message || 'Kayıt eklenemedi.';
+      }
+    });
+
+    async function loadAdminWarranties() {
+      const res = await fetch('/api/warranties', {
+        headers: { 'Authorization': authToken }
+      });
+      const data = await res.json();
+      const listEl = document.getElementById('adminWarrantiesList');
+      const list = data.warranties || [];
+      document.getElementById('wCount').textContent = list.length;
+      document.getElementById('statWarrantyCount').textContent = list.length;
+
+      if (!list.length) {
+        listEl.innerHTML = '<p style="color:var(--text-muted);">Henüz garanti kaydı yok.</p>';
+        return;
+      }
+
+      listEl.innerHTML = list.map(w => `
+        <div class="list-item">
+          <div>
+            <span class="item-cat-tag">${escapeHtml(w.warrantyCode)}</span>
+            <strong>${escapeHtml(w.plate)} — ${escapeHtml(w.brand)} ${escapeHtml(w.model)}</strong>
+            <small>${escapeHtml(w.productApplied)} (${escapeHtml(w.startDate)} → ${escapeHtml(w.endDate)})</small>
+          </div>
+          <button class="btn btn-danger" onclick="deleteWarranty('${w._id}')">Sil</button>
+        </div>
+      `).join('');
+    }
+
+    async function deleteWarranty(id) {
+      if (!confirm('Bu garanti kaydını silmek istediğine emin misin?')) return;
+      await fetch(`/api/warranties/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': authToken }
+      });
+      loadAdminWarranties();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

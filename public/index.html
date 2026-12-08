@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMK Araç Koruma Sistemleri | PPF, Cam Filmi &amp; Garanti Sorgulama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #131116;
+      --bg-card-hover: #1b161e;
+      --red-main: #dc2626;
+      --red-bright: #ef4444;
+      --red-glow: rgba(220, 38, 38, 0.52);
+      --red-neon: rgba(239, 68, 68, 0.85);
+      --red-soft: rgba(220, 38, 38, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --success: #10b981;
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, #991b1b, #ef4444, #f97316, #ef4444);
+      box-shadow: 0 0 16px var(--red-neon);
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(46px) scale(0.95) rotate(-0.8deg);
+      transition: opacity 0.8s var(--ease-smooth), transform 0.85s var(--ease-bounce);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.09s; }
+    .reveal-delay-2 { transition-delay: 0.18s; }
+    .reveal-delay-3 { transition-delay: 0.27s; }
+
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes heroBgDrift {
+      0% {
+        transform: scale(1.02) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.1) translate3d(-1.5%, -1.2%, 0);
+      }
+      100% {
+        transform: scale(1.02) translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes neonFramePulse {
+      0%, 100% {
+        box-shadow:
+          0 0 16px rgba(239, 68, 68, 0.55),
+          0 0 38px rgba(220, 38, 38, 0.34);
+      }
+      50% {
+        box-shadow:
+          0 0 26px rgba(239, 68, 68, 0.9),
+          0 0 58px rgba(220, 38, 38, 0.52);
+      }
+    }
+
+    @keyframes iconFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(3deg);
+      }
+    }
+
+    @keyframes glowSweep {
+      0% {
+        transform: translateX(-120%) skewX(-20deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-20deg);
+      }
+    }
+
+    /* Navbar - En üstte şeffaf, kaydırınca koyu cam */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(9, 9, 11, 0.65), transparent);
+      backdrop-filter: none;
+      border-bottom: 1px solid transparent;
+      box-shadow: none;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    header.scrolled {
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(239, 68, 68, 0.24);
+      box-shadow: 0 4px 24px rgba(220, 38, 38, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo-box {
+      width: 68px;
+      height: 50px;
+      padding: 3px 5px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .brand:hover .brand-logo-box {
+      border-color: rgba(220, 38, 38, 0.65);
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-family: 'Chakra Petch', sans-serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 0%, #e4e4e7 55%, #f87171 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+    }
+
+    .brand-text span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      border-left: 2px solid var(--red-bright);
+      padding-left: 6px;
+      margin-top: 3px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #e4e4e7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: var(--red-bright);
+      box-shadow: 0 0 10px var(--red-neon);
+      transition: width 0.28s var(--ease-smooth);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-bounce);
+      font-family: inherit;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: translateX(-160%) skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .btn:hover::after {
+      animation: glowSweep 0.75s ease forwards;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      box-shadow: 0 0 26px var(--red-neon);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 38px var(--red-neon);
+    }
+
+    .btn-outline {
+      background: rgba(9, 9, 11, 0.45);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.24);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-bright);
+      background: var(--red-soft);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 24px var(--red-neon);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(9, 9, 11, 0.55);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 110px 20px 60px;
+      overflow: hidden;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: -24px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(220, 38, 38, 0.34), transparent 58%),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.42), rgba(9, 9, 11, 0.96)),
+        url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      animation: heroBgDrift 14s ease-in-out infinite;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 820px;
+      z-index: 2;
+      animation: heroFadeUp 0.95s var(--ease-bounce) both;
+      transition: transform 0.16s ease-out;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      letter-spacing: 0.6px;
+      animation: iconFloat 3.4s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-style: italic;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 0%, #fca5a5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.75));
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: #f4f4f5;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    /* Sections */
+    section:not(.hero) {
+      padding: 72px 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Category Cards + Dışarı Vuran Neon Çerçeve */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .cat-card {
+      position: relative;
+      height: 235px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(239, 68, 68, 0.78);
+      background: #0d0d10;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      animation: neonFramePulse 3s ease-in-out infinite;
+      transition: transform 0.4s var(--ease-bounce), border-color 0.3s ease, box-shadow 0.4s ease;
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.35) 55%, rgba(9, 9, 11, 0.08) 100%);
+      z-index: 1;
+    }
+
+    .cat-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.65s var(--ease-smooth);
+    }
+
+    .cat-card-content {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.35s var(--ease-bounce);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: #ff5252;
+      box-shadow:
+        0 0 28px rgba(239, 68, 68, 0.95),
+        0 0 64px rgba(220, 38, 38, 0.56);
+    }
+
+    .cat-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .cat-card:hover .cat-card-content {
+      transform: translateX(8px);
+    }
+
+    .cat-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+    }
+
+    .cat-card span {
+      font-size: 0.86rem;
+      color: #e4e4e7;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Products Showcase + Büyük Kutu Odaklı 3D Flip Kart */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-bounce);
+      font-family: inherit;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--red-main);
+      color: #fff;
+      border-color: var(--red-bright);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 0 22px var(--red-neon);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 30px;
+    }
+
+    .flip-card {
+      min-height: 515px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 515px;
+      transform-style: preserve-3d;
+      transition: transform 0.7s var(--ease-bounce);
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(239, 68, 68, 0.62);
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.3);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .flip-card:hover .flip-face {
+      border-color: #ff5252;
+      box-shadow:
+        0 0 28px rgba(239, 68, 68, 0.88),
+        0 14px 40px rgba(220, 38, 38, 0.38);
+    }
+
+    .flip-front .product-img-box {
+      width: 100%;
+      height: 340px;
+      padding: 14px;
+      background: radial-gradient(circle at 50% 40%, rgba(220, 38, 38, 0.16), #0d0b10 75%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-front .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.75));
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .flip-card:hover .flip-front .product-img-box img {
+      transform: scale(1.05);
+    }
+
+    .flip-front .product-body {
+      padding: 18px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #f87171;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .flip-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      padding: 26px 24px;
+      background: linear-gradient(160deg, rgba(220, 38, 38, 0.16), var(--bg-card) 45%, #0e0c12);
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .flip-back-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .flip-back-desc {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #e4e4e7;
+      white-space: pre-line;
+      word-break: break-word;
+      overflow: hidden;
+      margin: 14px 0;
+      flex: 1;
+    }
+
+    .flip-back-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .flip-back-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Öncesi / Sonrası & Katman Karşılaştırma Bandı */
+    .compare-band {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(239, 68, 68, 0.72);
+      border-radius: 24px;
+      padding: 32px;
+      animation: neonFramePulse 3.2s ease-in-out infinite;
+    }
+
+    .compare-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .compare-tab {
+      background: rgba(9, 9, 11, 0.75);
+      color: var(--text-muted);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s var(--ease-bounce);
+    }
+
+    .compare-tab.active,
+    .compare-tab:hover {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      border-color: #ff5252;
+      box-shadow: 0 0 22px var(--red-neon);
+      transform: translateY(-2px);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .compare-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 24px;
+      background: rgba(9, 9, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.35s var(--ease-bounce), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .compare-card.after-card {
+      border-color: rgba(239, 68, 68, 0.75);
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.25);
+    }
+
+    .compare-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .compare-badge {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .before-badge {
+      background: rgba(161, 161, 170, 0.14);
+      color: #d4d4d8;
+      border: 1px solid rgba(161, 161, 170, 0.3);
+    }
+
+    .after-badge {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    .compare-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .compare-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .metric-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #e4e4e7;
+    }
+
+    .metric-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #71717a;
+      transition: width 0.65s var(--ease-smooth);
+    }
+
+    .after-card .metric-fill {
+      background: linear-gradient(90deg, #b91c1c, #ef4444, #f97316);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+    }
+
+    /* About & Features */
+    .about-box {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(239, 68, 68, 0.6);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 0 32px rgba(220, 38, 38, 0.32);
+    }
+
+    .about-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .about-text .highlight {
+      color: #f87171;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .about-text p {
+      color: #d4d4d8;
+      font-size: 0.96rem;
+    }
+
+    .about-video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(239, 68, 68, 0.78);
+      background: #09090b;
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s var(--ease-bounce), box-shadow 0.4s ease;
+    }
+
+    .about-video-wrapper:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 46px var(--red-neon);
+    }
+
+    .about-video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sound-toggle-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      background: rgba(9, 9, 11, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      border-color: var(--red-bright);
+      background: rgba(220, 38, 38, 0.85);
+    }
+
+    .video-fallback-msg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      text-align: center;
+      color: #fca5a5;
+      font-size: 0.88rem;
+      background: rgba(9, 9, 11, 0.92);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .features-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.28);
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: center;
+      transition: transform 0.4s var(--ease-bounce), border-color 0.25s ease, box-shadow 0.35s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-9px) scale(1.02);
+      border-color: #ff5252;
+      box-shadow:
+        0 0 28px rgba(239, 68, 68, 0.88),
+        0 14px 40px rgba(220, 38, 38, 0.38);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: var(--red-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 24px var(--red-neon);
+      animation: iconFloat 3.6s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-bounce);
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.16) rotate(-8deg);
+    }
+
+    .feature-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Araç & Uygulama Ara Görselleri */
+    .mid-banner-photo {
+      position: relative;
+      height: 275px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(239, 68, 68, 0.78);
+      margin-top: 36px;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+      animation: neonFramePulse 3.2s ease-in-out infinite;
+      transition: transform 0.4s var(--ease-bounce), border-color 0.3s ease, box-shadow 0.4s ease;
+    }
+
+    .mid-banner-photo:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: #ff5252;
+      box-shadow:
+        0 0 30px rgba(239, 68, 68, 0.92),
+        0 0 60px rgba(220, 38, 38, 0.48);
+    }
+
+    .mid-banner-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9, 9, 11, 0.88) 0%, rgba(9, 9, 11, 0.3) 55%, rgba(9, 9, 11, 0.08) 100%);
+      z-index: 1;
+    }
+
+    .mid-banner-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.75s var(--ease-smooth);
+    }
+
+    .mid-banner-photo:hover img {
+      transform: scale(1.08);
+    }
+
+    .mid-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      transition: transform 0.35s var(--ease-bounce);
+    }
+
+    .mid-banner-photo:hover .mid-banner-content {
+      transform: translateX(8px);
+    }
+
+    .mid-banner-content span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fca5a5;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mid-banner-content h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .mid-banner-content p {
+      font-size: 0.9rem;
+      color: #d4d4d8;
+    }
+
+    .dual-car-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .dual-car-card {
+      position: relative;
+      height: 225px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(239, 68, 68, 0.75);
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+      animation: neonFramePulse 3.4s ease-in-out infinite;
+      transition: transform 0.4s var(--ease-bounce), border-color 0.3s ease, box-shadow 0.4s ease;
+    }
+
+    .dual-car-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: #ff5252;
+      box-shadow:
+        0 0 28px rgba(239, 68, 68, 0.92),
+        0 0 56px rgba(220, 38, 38, 0.48);
+    }
+
+    .dual-car-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.14) 100%);
+      z-index: 1;
+    }
+
+    .dual-car-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.65s var(--ease-smooth);
+    }
+
+    .dual-car-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .dual-car-text {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.35s var(--ease-bounce);
+    }
+
+    .dual-car-card:hover .dual-car-text {
+      transform: translateX(8px);
+    }
+
+    .dual-car-text strong {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .dual-car-text span {
+      font-size: 0.84rem;
+      color: #d4d4d8;
+    }
+
+    /* Warranty Lookup */
+    .warranty-box {
+      background: linear-gradient(145deg, rgba(220, 38, 38, 0.14), rgba(19, 17, 22, 0.97));
+      border: 1.5px solid rgba(239, 68, 68, 0.78);
+      border-radius: 24px;
+      padding: 44px 24px;
+      text-align: center;
+      animation: neonFramePulse 3.2s ease-in-out infinite;
+    }
+
+    .warranty-form {
+      max-width: 680px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+    }
+
+    .input-dark {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(9, 9, 11, 0.88);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .input-dark:focus {
+      border-color: #ff5252;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.55);
+    }
+
+    .warranty-result {
+      max-width: 680px;
+      margin: 24px auto 0;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      display: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .result-item span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .result-item strong {
+      font-size: 0.96rem;
+    }
+
+    /* SSS - Akordeon */
+    .faq-list {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(239, 68, 68, 0.45);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .faq-item.open {
+      border-color: #ff5252;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.34);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 18px 22px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: transform 0.3s var(--ease-bounce), background 0.25s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--red-main);
+      color: #fff;
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s var(--ease-smooth);
+    }
+
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 22px 18px;
+      color: #d4d4d8;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* Contact */
+    .contact-panel {
+      background: linear-gradient(160deg, rgba(220, 38, 38, 0.12), var(--bg-card));
+      border: 1.5px solid rgba(239, 68, 68, 0.78);
+      border-radius: 24px;
+      padding: 42px 28px;
+      animation: neonFramePulse 3.2s ease-in-out infinite;
+      text-align: center;
+    }
+
+    .contact-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-whatsapp-sleek {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1.5px solid rgba(74, 222, 128, 0.72);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+      padding: 13px 26px;
+      border-radius: 13px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-whatsapp-sleek:hover {
+      background: #22c55e;
+      color: #fff;
+      border-color: #86efac;
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.78);
+    }
+
+    .btn-call-sleek {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1.5px solid rgba(248, 113, 113, 0.75);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.42);
+      padding: 13px 26px;
+      border-radius: 13px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-call-sleek:hover {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      border-color: #fca5a5;
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 36px var(--red-neon);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid rgba(239, 68, 68, 0.22);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-content,
+      .hero-bg-layer,
+      .brand-logo-box,
+      .feature-icon,
+      .hero-tag,
+      .cat-card,
+      .mid-banner-photo,
+      .dual-car-card,
+      .warranty-box,
+      .contact-panel,
+      .compare-band,
+      .flip-card-inner {
+        animation: none;
+        transition: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .about-box,
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .warranty-form {
+        grid-template-columns: 1fr;
+      }
+      .dual-car-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .flip-card,
+      .flip-card-inner {
+        min-height: 480px;
+      }
+      .flip-front .product-img-box {
+        height: 310px;
+      }
+      .nav-links, .nav-actions {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(14, 12, 18, 0.96);
+        backdrop-filter: blur(14px);
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open, .nav-actions.open {
+        display: flex;
+      }
+      .nav-actions.open {
+        top: calc(100% + 170px);
+      }
+      .mobile-toggle {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header id="mainHeader">
+    <div class="nav-container">
+      <a href="#anasayfa" class="brand">
+        <span class="brand-logo-box">
+          <img src="/images/tmk-logo.png" alt="TMK Logo" />
+        </span>
+        <div class="brand-text">
+          <strong>TMK ARAÇ KORUMA</strong>
+          <span>Koruma &amp; Uygulama Sistemleri</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#urunler">Ürünler</a></li>
+        <li><a href="#sss">SSS</a></li>
+        <li><a href="#garanti">Garanti Sorgula</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+
+      <div class="nav-actions" id="navActions">
+        <a href="#garanti" class="btn btn-outline">Garanti Sorgula</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menü">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="anasayfa">
+    <div class="hero-bg-layer" id="heroBgLayer"></div>
+    <div class="hero-content" id="heroContent">
+      <span class="hero-tag">PREMIUM BOYA KORUMA &amp; UYGULAMA SİSTEMLERİ</span>
+      <h1>TMK ARAÇ KORUMA</h1>
+      <p class="subtitle">SHARK PPF</p>
+      <div class="hero-buttons">
+        <a href="#urunler" class="btn btn-primary">Ürünleri Keşfet →</a>
+        <a href="#garanti" class="btn btn-outline">Garanti Sorgulama</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORİLER -->
+  <section id="kategoriler">
+    <div class="section-header reveal">
+      <span class="pill">SATIŞ KATEGORİLERİMİZ</span>
+      <h2>Ürün Kategorilerimiz</h2>
+      <p>Aracınız için özenle seçilmiş kategorilerimize göz atın, size uygun çözümü bulun.</p>
+    </div>
+
+    <div class="category-grid">
+      <div class="cat-card reveal reveal-delay-1" onclick="selectCategory('PPF Ürünleri')">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=75" alt="PPF Ürünleri">
+        <div class="cat-card-content">
+          <h3>PPF Ürünleri</h3>
+          <span>Kalıcı Koruma • Yüksek Performans TPU Filmler</span>
+        </div>
+      </div>
+
+      <div class="cat-card reveal reveal-delay-2" onclick="selectCategory('Cam Filmleri')">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=75" alt="Cam Filmleri">
+        <div class="cat-card-content">
+          <h3>Cam Filmleri</h3>
+          <span>Isı ve UV Korumalı Uzun Ömürlü Konfor</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜRÜNLER VİTRİNİ -->
+  <section id="urunler">
+    <div class="section-header reveal">
+      <span class="pill">ÜRÜN KATALOĞU</span>
+      <h2>Ürünlerimiz</h2>
+      <p>Açıklamayı görmek için ürün kartının üzerine tıklayın.</p>
+    </div>
+
+    <div class="filter-bar reveal" id="filterBar">
+      <button class="filter-btn active" data-cat="Tümü" onclick="filterProducts('Tümü', this)">Tümü</button>
+      <button class="filter-btn" data-cat="PPF Ürünleri" onclick="filterProducts('PPF Ürünleri', this)">PPF Ürünleri</button>
+      <button class="filter-btn" data-cat="Cam Filmleri" onclick="filterProducts('Cam Filmleri', this)">Cam Filmleri</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <p style="color: var(--text-muted); grid-column: 1 / -1; text-align: center;">Ürünler yükleniyor...</p>
+    </div>
+  </section>
+
+  <!-- ÖNCESİ / SONRASI & KATMAN KARŞILAŞTIRMA BANDI -->
+  <section id="karsilastirma">
+    <div class="section-header reveal">
+      <span class="pill">UYGULAMA FARKI</span>
+      <h2>Uygulama Öncesi ve Sonrası</h2>
+      <p>Korunmasız yüzey ve camlarla TMK uygulamaları arasındaki parlaklık, darbe ve ısı farkını inceleyin.</p>
+    </div>
+
+    <div class="compare-band reveal">
+      <div class="compare-tabs" role="tablist">
+        <button type="button" class="compare-tab active" data-mode="ppf" onclick="switchCompareMode('ppf', this)">
+          ✦ PPF Boya Koruma (Parlaklık &amp; Kalkan)
+        </button>
+        <button type="button" class="compare-tab" data-mode="film" onclick="switchCompareMode('film', this)">
+          ☀ Cam Filmi (Koyuluk &amp; Isı/UV Yalıtımı)
+        </button>
+      </div>
+
+      <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </section>
+
+  <!-- HAKKIMIZDA & NEDEN BİZ -->
+  <section id="hakkimizda">
+    <div class="section-header reveal">
+      <span class="pill">TMK ARAÇ KORUMA</span>
+      <h2>Neden Shark PPF?</h2>
+      <p>TMK Araç Koruma anlayışıyla aracınızı dış etkenlere karşı en yüksek standartta koruyoruz.</p>
+    </div>
+
+    <div class="about-box reveal">
+      <div class="about-text">
+        <h3>Neden Shark PPF?</h3>
+        <span class="highlight">TMK Araç Koruma</span>
+        <p>
+          Sektördeki deneyimimiz ve yüksek kalite standartlarımızla boya koruma filmleri (PPF) ve
+          cam filmlerinde müşterilerimize güvenilir, dayanıklı ve estetik sonuçlar sunuyoruz.
+          Her aracın boyasını taş izlerine, çiziklere, güneş ışınlarına ve çevresel etkenlere
+          karşı koruyarak değerini ilk günkü gibi muhafaza etmeyi hedefliyoruz.
+        </p>
+      </div>
+
+      <div class="about-video-wrapper">
+        <button type="button" class="sound-toggle-btn" id="soundToggleBtn" onclick="toggleVideoSound()">🔇 Sesi Aç</button>
+        <video id="promoVideo" autoplay loop muted playsinline preload="metadata" controls>
+          <source src="/videos/tanitim.mp4" type="video/mp4" />
+        </video>
+        <div class="video-fallback-msg" id="videoFallback">
+          <strong>Video dosyası yüklenemedi</strong>
+          <span><code>public/videos/tanitim.mp4</code> yolunu ve MP4 (H.264) formatını kontrol et.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">✦</div>
+        <h4>Üstün Kalite</h4>
+        <p>Yüksek standartlı hammaddelerle üretilen, sararma ve soyulmaya dirençli uzun ömürlü ürünler.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🛡</div>
+        <h4>Garanti</h4>
+        <p>Uygulama ve ürün kalitesinde kayıtlı garanti sistemi ile içiniz her zaman rahat olsun.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🎧</div>
+        <h4>Teknik Destek</h4>
+        <p>Uygulama öncesi ve sonrası her aşamada hızlı bilgilendirme ve profesyonel destek.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">🚚</div>
+        <h4>Hızlı Teslimat</h4>
+        <p>Planlı randevu ve hızlı teslimat süreciyle aracınızı bekletmeden teslim ediyoruz.</p>
+      </div>
+    </div>
+
+    <!-- ARA GÖRSEL 1 -->
+    <div class="mid-banner-photo reveal">
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1600&q=80" alt="PPF Boya Koruma Uygulaması">
+      <div class="mid-banner-content">
+        <span>BOYA KORUMA &amp; PARLAKLIK</span>
+        <h3>Çiziklere ve Taş İzlerine Karşı Kalkan</h3>
+        <p>Kendini yenileyebilen yüzey teknolojisiyle aracınızın fabrika parlaklığını koruyun.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTİ SORGULAMA -->
+  <section id="garanti">
+    <div class="warranty-box reveal">
+      <div class="feature-icon" style="margin-bottom: 14px;">🛡</div>
+      <h2 style="font-size: 2rem; font-weight: 800;">Garanti Sorgulama</h2>
+      <p style="color: #d4d4d8; margin-top: 6px;">Araç plakası ve garanti numarası ile garanti durumunu sorgulayın</p>
+
+      <form class="warranty-form" id="warrantyForm">
+        <input type="text" id="plateInput" class="input-dark" placeholder="Plaka giriniz (örn: 01 TMK 01)" required />
+        <input type="text" id="codeInput" class="input-dark" placeholder="Garanti numarası giriniz" required />
+        <button type="submit" class="btn btn-primary">🔍 Sorgula</button>
+      </form>
+
+      <div class="warranty-result" id="warrantyResult"></div>
+    </div>
+
+    <!-- ARA GÖRSEL 2 -->
+    <div class="dual-car-strip">
+      <div class="dual-car-card reveal">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=75" alt="Spor Otomobil PPF Koruma">
+        <div class="dual-car-text">
+          <strong>Tam Kaplama &amp; Bölgesel PPF</strong>
+          <span>Yüksek dayanımlı şeffaf koruma filmleri</span>
+        </div>
+      </div>
+
+      <div class="dual-car-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=75" alt="Cam Filmi Uygulaması">
+        <div class="dual-car-text">
+          <strong>Isı Yalıtımlı Cam Filmleri</strong>
+          <span>Güneş ışınlarına karşı net görüş ve konfor</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIK SORULAN SORULAR (SSS - AKORDEON) -->
+  <section id="sss">
+    <div class="section-header reveal">
+      <span class="pill">SIK SORULAN SORULAR</span>
+      <h2>Aklınıza Takılan Sorular</h2>
+      <p>Uygulama sonrası bakım, garanti kapsamı ve muayene süreci hakkında en çok sorulan yanıtlar.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="true">
+          <span>Yıkama ne zaman yapılmalı?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">
+              Uygulama sonrasında filmin yüzeye tam oturması için ilk <strong>48-72 saat</strong> boyunca araç yıkanmamalıdır. Sonraki süreçte tazyikli suyu filmin kenarlarına çok yaklaştırmadan, pH nötr şampuanlarla güvenle yıkayabilirsiniz.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>Garanti neleri kapsıyor?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">
+              Kayıtlı garanti sistemimiz; normal kullanım koşullarında filmde oluşan <strong>sararma, kabarma, kalkma ve soyulma</strong> gibi malzeme/uygulama kaynaklı durumları kapsar. Plaka ve garanti numaranızla sayfadaki sorgulama alanından kaydınızı kontrol edebilirsiniz.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>Cam filmi muayeneden geçer mi?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">
+              TÜVTÜRK araç muayenesinde görüş açısını bozmayan, kabarcık veya yırtık içermeyen ve yasal geçirgenlik sınırlarına uygun uygulamalar sorunsuz değerlendirilir. Ön camda görüşü engelleyen koyu/şerit uygulamalar ise kusur sebebi sayılabilir; randevu öncesi ton seçimi birlikte netleştirilir.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>PPF uygulaması aracın boyasına zarar verir mi?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            <div class="faq-answer">
+              Hayır. Kaliteli TPU koruma filmleri boyayı dış etkenlerden korur ve doğru teknikle söküldüğünde orijinal fabrika boyasına zarar vermez.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section id="iletisim">
+    <div class="contact-panel reveal">
+      <span class="pill">İLETİŞİM HATTI</span>
+      <h2 style="font-size: 2rem; font-weight: 800;">İletişim</h2>
+      <p style="color: var(--text-muted); margin-top: 6px;">
+        Bilgi ve randevu için WhatsApp üzerinden mesaj gönderebilir veya doğrudan arayabilirsiniz.
+      </p>
+
+      <div class="contact-actions">
+        <a
+          href="https://wa.me/905432351897?text=Merhaba%2C%20TMK%20Ara%C3%A7%20Koruma%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp-sleek"
+        >
+          💬 WhatsApp'tan Yaz
+        </a>
+        <a href="tel:+905432351897" class="btn btn-call-sleek">
+          📞 Hemen Ara
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 TMK Araç Koruma Sistemleri. Tüm hakları saklıdır.
+  </footer>
+
+  <script>
+    let allProducts = [];
+    let currentCategory = 'Tümü';
+
+    const COMPARE_DATA = {
+      ppf: {
+        before: {
+          title: 'Korunmasız Boya Yüzeyi',
+          desc: 'Taş sıçramaları, ince fırça/çizik izleri ve güneş ışınları zamanla vernik parlaklığını düşürür.',
+          metrics: [
+            { label: 'Yüzey Parlaklığı & Derinlik', value: '%45', width: '45%' },
+            { label: 'Taş & Çizik Direnci', value: '%20', width: '20%' },
+            { label: 'Su İticilik & Temizlik Kolaylığı', value: '%30', width: '30%' }
+          ]
+        },
+        after: {
+          title: 'TMK PPF Kaplama Sonrası',
+          desc: 'Yüksek parlaklık ve kendi kendini yenileyebilen yüzey yapısı ile boyayı taş ve çiziklere karşı kalkanlar.',
+          metrics: [
+            { label: 'Yüzey Parlaklığı & Derinlik', value: '%96', width: '96%' },
+            { label: 'Taş & Çizik Direnci', value: '%94', width: '94%' },
+            { label: 'Su İticilik & Temizlik Kolaylığı', value: '%92', width: '92%' }
+          ]
+        }
+      },
+      film: {
+        before: {
+          title: 'Standart Fabrika Camı',
+          desc: 'Yazın kabin içi çabuk ısınır, doğrudan güneş ışığı göz yorar ve iç mekan döşemeleri yıpranır.',
+          metrics: [
+            { label: 'Isı Yalıtım Konforu', value: '%25', width: '25%' },
+            { label: 'UV Işın Engelleme', value: '%35', width: '35%' },
+            { label: 'Kabin Mahremiyeti & Ton', value: '%15', width: '15%' }
+          ]
+        },
+        after: {
+          title: 'TMK Cam Filmi Uygulaması',
+          desc: 'Kabin ısısını ve zararlı UV ışınlarını belirgin şekilde azaltırken seçilen tona göre net görüş ve şıklık sunar.',
+          metrics: [
+            { label: 'Isı Yalıtım Konforu', value: '%88', width: '88%' },
+            { label: 'UV Işın Engelleme', value: '%99', width: '99%' },
+            { label: 'Kabin Mahremiyeti & Ton', value: '%85', width: '85%' }
+          ]
+        }
+      }
+    };
+
+    function renderCompare(mode = 'ppf') {
+      const pair = COMPARE_DATA[mode] || COMPARE_DATA.ppf;
+      const grid = document.getElementById('compareGrid');
+
+      const buildMetrics = (metrics) => metrics.map(m => `
+        <div class="metric-row">
+          <div class="metric-label">
+            <span>${escapeHtml(m.label)}</span>
+            <strong>${escapeHtml(m.value)}</strong>
+          </div>
+          <div class="metric-track">
+            <div class="metric-fill" style="width: ${m.width};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.innerHTML = `
+        <div class="compare-card">
+          <span class="compare-badge before-badge">ÖNCESİ</span>
+          <h3>${escapeHtml(pair.before.title)}</h3>
+          <p>${escapeHtml(pair.before.desc)}</p>
+          <div class="metric-list">${buildMetrics(pair.before.metrics)}</div>
+        </div>
+        <div class="compare-card after-card">
+          <span class="compare-badge after-badge">SONRASI</span>
+          <h3>${escapeHtml(pair.after.title)}</h3>
+          <p>${escapeHtml(pair.after.desc)}</p>
+          <div class="metric-list">${buildMetrics(pair.after.metrics)}</div>
+        </div>
+      `;
+    }
+
+    function switchCompareMode(mode, btnEl) {
+      document.querySelectorAll('.compare-tab').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderCompare(mode);
+    }
+
+    function toggleFaq(btnEl) {
+      const item = btnEl.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('open');
+        const trigger = el.querySelector('.faq-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btnEl.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    renderCompare('ppf');
+
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+      document.getElementById('navActions').classList.toggle('open');
+    });
+
+    const scrollProgress = document.getElementById('scrollProgress');
+    const mainHeader = document.getElementById('mainHeader');
+    const heroSection = document.getElementById('anasayfa');
+    const heroContent = document.getElementById('heroContent');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${progress}%`;
+
+      if (scrollTop > 40) {
+        mainHeader.classList.add('scrolled');
+      } else {
+        mainHeader.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    if (!prefersReducedMotion && heroSection && heroContent) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const xNorm = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const yNorm = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        heroContent.style.transform = `translate3d(${(-xNorm * 14).toFixed(1)}px, ${(-yNorm * 10).toFixed(1)}px, 0)`;
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        heroContent.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    function observeReveals(root = document) {
+      root.querySelectorAll('.reveal:not(.is-visible)').forEach(el => {
+        revealObserver.observe(el);
+      });
+    }
+
+    observeReveals();
+
+    const promoVideo = document.getElementById('promoVideo');
+    const videoFallback = document.getElementById('videoFallback');
+
+    promoVideo.addEventListener('error', () => {
+      videoFallback.style.display = 'flex';
+    });
+
+    promoVideo.addEventListener('loadeddata', () => {
+      videoFallback.style.display = 'none';
+      promoVideo.play().catch(() => {});
+    });
+
+    function toggleVideoSound() {
+      const btn = document.getElementById('soundToggleBtn');
+      promoVideo.muted = !promoVideo.muted;
+      btn.textContent = promoVideo.muted ? '🔇 Sesi Aç' : '🔊 Sesi Kapat';
+    }
+
+    function toggleFlipCard(cardEl) {
+      cardEl.classList.toggle('flipped');
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        if (data.success) {
+          allProducts = data.products;
+          renderProducts();
+        }
+      } catch (err) {
+        document.getElementById('productsGrid').innerHTML =
+          '<p style="color: var(--text-muted); grid-column: 1 / -1; text-align: center;">Ürünler yüklenirken bir sorun oluştu.</p>';
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered = currentCategory === 'Tümü'
+        ? allProducts
+        : allProducts.filter(p => p.category === currentCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 36px; background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-subtle); color: var(--text-muted);">
+            Bu kategoride henüz ürün eklenmemiş.
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((prod, idx) => {
+        const safeTitle = escapeHtml(prod.title);
+        const safeCat = escapeHtml(prod.category);
+        const safeDesc = escapeHtml(prod.description || 'Açıklama bulunmuyor.');
+
+        return `
+          <div class="flip-card reveal" style="transition-delay: ${Math.min(idx * 0.08, 0.32)}s" onclick="toggleFlipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="product-img-box">
+                  <img src="${prod.image}" alt="${safeTitle}" />
+                </div>
+                <div class="product-body">
+                  <span class="product-cat">${safeCat}</span>
+                  <h3 class="product-title">${safeTitle}</h3>
+                  <span class="flip-hint">↻ Açıklama için tıkla</span>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-back-header">
+                  <span class="product-cat">${safeCat}</span>
+                  <h3 class="product-title">${safeTitle}</h3>
+                </div>
+                <p class="flip-back-desc">${safeDesc}</p>
+                <div class="flip-back-footer">
+                  <span class="flip-back-note">Geri dönmek için karta tıkla</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      observeReveals(grid);
+    }
+
+    function filterProducts(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const targetBtn = Array.from(document.querySelectorAll('.filter-btn')).find(b => b.dataset.cat === cat);
+        if (targetBtn) targetBtn.classList.add('active');
+      }
+      renderProducts();
+    }
+
+    function selectCategory(cat) {
+      filterProducts(cat, null);
+      document.getElementById('urunler').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('warrantyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const plate = document.getElementById('plateInput').value.trim();
+      const warrantyCode = document.getElementById('codeInput').value.trim();
+      const resultBox = document.getElementById('warrantyResult');
+
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = '<p style="color: var(--text-muted);">Garanti kaydı sorgulanıyor...</p>';
+
+      try {
+        const res = await fetch('/api/warranty/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plate, warrantyCode })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          resultBox.innerHTML = `<p style="color: #f87171; font-weight: 600;">${escapeHtml(data.message)}</p>`;
+          return;
+        }
+
+        const w = data.warranty;
+        resultBox.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong>Garanti Kayıt Detayı</strong>
+            <span class="status-badge">AKTİF</span>
+          </div>
+          <div class="result-grid">
+            <div class="result-item"><span>PLAKA</span><strong>${escapeHtml(w.plate)}</strong></div>
+            <div class="result-item"><span>GARANTİ NO</span><strong>${escapeHtml(w.warrantyCode)}</strong></div>
+            <div class="result-item"><span>ARAÇ MARKA / MODEL</span><strong>${escapeHtml(w.brand)} ${escapeHtml(w.model)}</strong></div>
+            <div class="result-item"><span>UYGULANAN ÜRÜN</span><strong>${escapeHtml(w.productApplied)}</strong></div>
+            <div class="result-item"><span>BAŞLANGIÇ TARİHİ</span><strong>${escapeHtml(w.startDate)}</strong></div>
+            <div class="result-item"><span>BİTİŞ TARİHİ</span><strong>${escapeHtml(w.endDate)}</strong></div>
+          </div>
+        `;
+      } catch (err) {
+        resultBox.innerHTML = '<p style="color: #f87171;">Sorgulama sırasında hata oluştu.</p>';
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
