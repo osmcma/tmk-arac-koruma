@@ -70,20 +70,6 @@ const productSchema = new mongoose.Schema({
 });
 const Product = mongoose.model('Product', productSchema);
 
-// 2. Garanti Şeması
-const warrantySchema = new mongoose.Schema({
-  plate: { type: String, required: true, uppercase: true, trim: true },
-  warrantyCode: { type: String, required: true, uppercase: true, trim: true },
-  brand: { type: String, required: true, trim: true },
-  model: { type: String, required: true, trim: true },
-  productApplied: { type: String, required: true, trim: true },
-  startDate: { type: String, required: true, trim: true },
-  endDate: { type: String, required: true, trim: true },
-  dealerName: { type: String, default: 'TMK Merkez Uygulama', trim: true },
-  createdAt: { type: Date, default: Date.now }
-});
-const Warranty = mongoose.model('Warranty', warrantySchema);
-
 // Basit Yetkilendirme Kontrolü
 const checkAuth = (req, res, next) => {
   const token = req.headers['authorization'];
@@ -174,68 +160,6 @@ app.delete('/api/products/:id', checkAuth, async (req, res) => {
     if (deleted && deleted.imagePublicId && hasCloudinaryConfig) {
       cloudinary.uploader.destroy(deleted.imagePublicId).catch(() => {});
     }
-    res.json({ success: true });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-});
-
-// Canlı Garanti Sorgulama (Müşteri Tarafı)
-app.post('/api/warranty/check', async (req, res) => {
-  try {
-    const { plate, warrantyCode } = req.body;
-    if (!plate || !warrantyCode) {
-      return res.status(400).json({ success: false, message: 'Lütfen plaka ve garanti numarasını girin.' });
-    }
-    const cleanPlate = plate.replace(/\s+/g, '').toUpperCase();
-    const cleanCode = warrantyCode.trim().toUpperCase();
-
-    const record = await Warranty.findOne({ plate: cleanPlate, warrantyCode: cleanCode });
-    if (!record) {
-      return res.status(404).json({ success: false, message: 'Girilen plaka ve garanti numarasına ait aktif kayıt bulunamadı.' });
-    }
-    res.json({ success: true, warranty: record });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-});
-
-// Tüm Garantileri Listele (Sadece Admin)
-app.get('/api/warranties', checkAuth, async (req, res) => {
-  try {
-    const warranties = await Warranty.find().sort({ createdAt: -1 });
-    res.json({ success: true, warranties });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-});
-
-// Yeni Garanti Kaydı Ekle (Sadece Admin)
-app.post('/api/warranties', checkAuth, async (req, res) => {
-  try {
-    const { plate, warrantyCode, brand, model, productApplied, startDate, endDate, dealerName } = req.body;
-    const cleanPlate = plate.replace(/\s+/g, '').toUpperCase();
-    const newWarranty = new Warranty({
-      plate: cleanPlate,
-      warrantyCode: warrantyCode.trim().toUpperCase(),
-      brand,
-      model,
-      productApplied,
-      startDate,
-      endDate,
-      dealerName: dealerName || 'TMK Merkez Uygulama'
-    });
-    await newWarranty.save();
-    res.json({ success: true, warranty: newWarranty });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-});
-
-// Garanti Kaydı Sil (Sadece Admin)
-app.delete('/api/warranties/:id', checkAuth, async (req, res) => {
-  try {
-    await Warranty.findByIdAndDelete(req.params.id);
     res.json({ success: true });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });

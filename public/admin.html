@@ -275,38 +275,6 @@
       font-size: 1.15rem;
     }
 
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 11px 20px;
-      border-radius: 11px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--border-red);
-      color: #fff;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      color: #fff;
-      border-color: var(--red-bright);
-      box-shadow: 0 0 18px var(--red-glow);
-    }
-
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
@@ -433,7 +401,7 @@
         <span class="brand-badge">TMK</span>
         <div class="brand-meta">
           <strong>TMK ARAÇ KORUMA</strong>
-          <span>Yönetim &amp; Garanti Kontrol Merkezi</span>
+          <span>Ürün Yönetim Merkezi</span>
         </div>
       </a>
 
@@ -474,23 +442,11 @@
         </div>
         <div class="stat-card">
           <div>
-            <span>KAYITLI GARANTİ</span>
-            <strong id="statWarrantyCount">0</strong>
-          </div>
-          <div class="stat-badge">🛡</div>
-        </div>
-        <div class="stat-card">
-          <div>
             <span>SİSTEM DURUMU</span>
             <strong style="color:#34d399; font-size:1.15rem;">AKTİF • TMK</strong>
           </div>
           <div class="stat-badge">⚡</div>
         </div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('products', this)">📦 Ürün Yönetimi</button>
-        <button class="tab-btn" onclick="switchTab('warranties', this)">🛡 Garanti Kayıtları</button>
       </div>
 
       <div id="tab-products" class="grid-2">
@@ -529,49 +485,6 @@
         <div class="card">
           <h3>Yayındaki Ürünler (<span id="prodCount">0</span>)</h3>
           <div id="adminProductsList">Yükleniyor...</div>
-        </div>
-      </div>
-
-      <div id="tab-warranties" class="grid-2" style="display:none;">
-        <div class="card">
-          <h3>Yeni Garanti Kaydı Oluştur</h3>
-          <form id="warrantyCreateForm">
-            <div class="field">
-              <label>Araç Plakası</label>
-              <input type="text" id="wPlate" class="input" placeholder="01 TMK 01" required />
-            </div>
-            <div class="field">
-              <label>Garanti Numarası</label>
-              <input type="text" id="wCode" class="input" placeholder="TMK-2026-1001" required />
-            </div>
-            <div class="field">
-              <label>Araç Markası</label>
-              <input type="text" id="wBrand" class="input" placeholder="Mercedes-Benz" required />
-            </div>
-            <div class="field">
-              <label>Araç Modeli</label>
-              <input type="text" id="wModel" class="input" placeholder="C200 AMG" required />
-            </div>
-            <div class="field">
-              <label>Uygulanan Ürün</label>
-              <input type="text" id="wProduct" class="input" placeholder="TMK Ultra Gloss PPF Komple" required />
-            </div>
-            <div class="field">
-              <label>Başlangıç Tarihi</label>
-              <input type="date" id="wStart" class="input" required />
-            </div>
-            <div class="field">
-              <label>Bitiş Tarihi</label>
-              <input type="date" id="wEnd" class="input" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Garanti Kaydını Kaydet</button>
-            <div class="msg" id="warrantyMsg"></div>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>Kayıtlı Garantiler (<span id="wCount">0</span>)</h3>
-          <div id="adminWarrantiesList">Yükleniyor...</div>
         </div>
       </div>
     </div>
@@ -617,20 +530,12 @@
       document.getElementById('panelArea').style.display = 'block';
       document.getElementById('logoutBtn').style.display = 'inline-flex';
       loadAdminProducts();
-      loadAdminWarranties();
     }
 
     function logout() {
       localStorage.removeItem('tmk_admin_token');
       authToken = '';
       location.reload();
-    }
-
-    function switchTab(tab, btnEl) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      document.getElementById('tab-products').style.display = tab === 'products' ? 'grid' : 'none';
-      document.getElementById('tab-warranties').style.display = tab === 'warranties' ? 'grid' : 'none';
     }
 
     function resetImagePreview() {
@@ -749,76 +654,6 @@
         headers: { 'Authorization': authToken }
       });
       loadAdminProducts();
-    }
-
-    document.getElementById('warrantyCreateForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const msgEl = document.getElementById('warrantyMsg');
-      const payload = {
-        plate: document.getElementById('wPlate').value.trim(),
-        warrantyCode: document.getElementById('wCode').value.trim(),
-        brand: document.getElementById('wBrand').value.trim(),
-        model: document.getElementById('wModel').value.trim(),
-        productApplied: document.getElementById('wProduct').value.trim(),
-        startDate: document.getElementById('wStart').value,
-        endDate: document.getElementById('wEnd').value
-      };
-
-      const res = await fetch('/api/warranties', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': authToken
-        },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        msgEl.style.color = '#34d399';
-        msgEl.textContent = '✅ Garanti kaydı eklendi!';
-        document.getElementById('warrantyCreateForm').reset();
-        loadAdminWarranties();
-      } else {
-        msgEl.style.color = '#f87171';
-        msgEl.textContent = data.message || 'Kayıt eklenemedi.';
-      }
-    });
-
-    async function loadAdminWarranties() {
-      const res = await fetch('/api/warranties', {
-        headers: { 'Authorization': authToken }
-      });
-      const data = await res.json();
-      const listEl = document.getElementById('adminWarrantiesList');
-      const list = data.warranties || [];
-      document.getElementById('wCount').textContent = list.length;
-      document.getElementById('statWarrantyCount').textContent = list.length;
-
-      if (!list.length) {
-        listEl.innerHTML = '<p style="color:var(--text-muted);">Henüz garanti kaydı yok.</p>';
-        return;
-      }
-
-      listEl.innerHTML = list.map(w => `
-        <div class="list-item">
-          <div>
-            <span class="item-cat-tag">${escapeHtml(w.warrantyCode)}</span>
-            <strong>${escapeHtml(w.plate)} — ${escapeHtml(w.brand)} ${escapeHtml(w.model)}</strong>
-            <small>${escapeHtml(w.productApplied)} (${escapeHtml(w.startDate)} → ${escapeHtml(w.endDate)})</small>
-          </div>
-          <button class="btn btn-danger" onclick="deleteWarranty('${w._id}')">Sil</button>
-        </div>
-      `).join('');
-    }
-
-    async function deleteWarranty(id) {
-      if (!confirm('Bu garanti kaydını silmek istediğine emin misin?')) return;
-      await fetch(`/api/warranties/${id}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': authToken }
-      });
-      loadAdminWarranties();
     }
 
     function escapeHtml(str) {
