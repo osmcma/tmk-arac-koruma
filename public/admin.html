@@ -212,6 +212,13 @@
       font-weight: 600;
     }
 
+    .field-hint {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
     .input, .select, .textarea {
       width: 100%;
       padding: 12px 14px;
@@ -230,8 +237,13 @@
       box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
     }
 
-    .textarea {
-      min-height: 104px;
+    .textarea-front {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .textarea-back {
+      min-height: 116px;
       resize: vertical;
     }
 
@@ -303,10 +315,10 @@
     .preview-box {
       margin-top: 10px;
       width: 100%;
-      height: 220px;
+      height: 210px;
       border-radius: 14px;
       border: 1px dashed var(--border-red);
-      background: #ffffff;
+      background: #f3f4f6;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -322,12 +334,13 @@
       width: auto;
       height: auto;
       object-fit: contain;
+      display: block;
     }
 
-    /* Admin Ürün Önizleme Kartları - Ön Yüz Sadece Fotoğraf, Tıklayınca Döner */
+    /* Admin Ürün Önizleme Kartları - Ön Yüz Açıklama + Arka Yüz Özellikler */
     .admin-products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 16px;
     }
 
@@ -339,7 +352,7 @@
 
     .admin-flip-card {
       position: relative;
-      height: 230px;
+      height: 310px;
       perspective: 1200px;
     }
 
@@ -364,18 +377,28 @@
       overflow: hidden;
       border: 1px solid #e5e7eb;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      background: #ffffff;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
     }
 
     .admin-flip-front {
-      background: #ffffff;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
     }
 
-    .admin-flip-front img {
+    .admin-img-top {
+      height: 132px;
+      width: 100%;
+      padding: 10px;
+      background: #f3f4f6;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-img-top img {
       max-width: 100%;
       max-height: 100%;
       width: auto;
@@ -384,13 +407,45 @@
       display: block;
     }
 
-    .admin-flip-back {
-      transform: rotateY(180deg);
-      background: #ffffff;
-      color: #111827;
-      padding: 12px;
+    .admin-front-content {
+      padding: 10px 12px 12px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .admin-front-desc {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: #374151;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .admin-detail-btn {
+      width: 100%;
+      background: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-detail-btn:hover {
+      background: #dc2626;
+    }
+
+    .admin-flip-back {
+      transform: rotateY(180deg);
+      padding: 12px;
       justify-content: space-between;
       gap: 8px;
     }
@@ -401,11 +456,13 @@
       color: #111827;
       text-transform: uppercase;
       line-height: 1.25;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e7eb;
     }
 
     .admin-flip-back p {
       font-size: 0.74rem;
-      line-height: 1.4;
+      line-height: 1.45;
       color: #374151;
       overflow-y: auto;
       white-space: pre-line;
@@ -507,8 +564,8 @@
           <h3>Yeni Ürün Ekle</h3>
           <form id="productForm">
             <div class="field">
-              <label>Ürün Adı</label>
-              <input type="text" id="prodTitle" class="input" placeholder="Örn: TMK Ultra Gloss 190 Mikron PPF" required />
+              <label>Ürün Adı (Kartın Arka Yüz Başlığı)</label>
+              <input type="text" id="prodTitle" class="input" placeholder="Örn: Color Change Diamond / TPU" required />
             </div>
 
             <div class="field">
@@ -520,14 +577,21 @@
             </div>
 
             <div class="field">
-              <label>Ürün Fotoğrafı (Telefon / Bilgisayar Dosyalarından Seç)</label>
+              <label>Ürün Fotoğrafı (Kartın Ön Yüzü)</label>
               <input type="file" id="prodImageFile" class="input" accept="image/*" required />
               <div class="preview-box" id="imagePreview">Fotoğraf önizlemesi burada görünür</div>
             </div>
 
             <div class="field">
-              <label>Ürün Açıklaması</label>
-              <textarea id="prodDesc" class="textarea" placeholder="Ürünün özelliklerini, kalınlığını, parlaklık/ısı koruma detaylarını yaz..." required></textarea>
+              <label>Açıklama (Kartın Ön Yüzünde Görünür)</label>
+              <textarea id="prodFrontDesc" class="textarea textarea-front" placeholder="Kartın ön yüzünde fotoğrafa basılmadan görünecek kısa açıklama..." required></textarea>
+              <span class="field-hint">Bu metin kartın ön yüzünde, görselin altında görünür.</span>
+            </div>
+
+            <div class="field">
+              <label>Özellikler (Kartın Arka Yüzünde Görünür)</label>
+              <textarea id="prodBackFeatures" class="textarea textarea-back" placeholder="Kart döndüğünde arka yüzde görünecek teknik özellikler..." required></textarea>
+              <span class="field-hint">Karta veya "Detayları İncele" butonuna basıldığında arka yüzde görünür.</span>
             </div>
 
             <button type="submit" id="productSubmitBtn" class="btn btn-primary" style="width:100%;">Ürünü Siteye Ekle</button>
@@ -547,6 +611,30 @@
     let authToken = localStorage.getItem('tmk_admin_token') || '';
     let selectedImageFile = null;
     let previewObjectUrl = '';
+
+    const DESC_SPLIT_MARKER = '\n---OZELLIKLER---\n';
+
+    function packDescription(frontDesc, backFeatures) {
+      const f = String(frontDesc || '').trim();
+      const b = String(backFeatures || '').trim();
+      if (!b) return f;
+      return `${f}${DESC_SPLIT_MARKER}${b}`;
+    }
+
+    function unpackDescription(rawDesc) {
+      const text = String(rawDesc || '').replace(/\r\n/g, '\n');
+      if (text.includes(DESC_SPLIT_MARKER)) {
+        const [frontPart, ...rest] = text.split(DESC_SPLIT_MARKER);
+        return {
+          frontDesc: frontPart.trim(),
+          backFeatures: rest.join(DESC_SPLIT_MARKER).trim()
+        };
+      }
+      return {
+        frontDesc: text.trim(),
+        backFeatures: text.trim()
+      };
+    }
 
     if (authToken) {
       showPanel();
@@ -633,10 +721,14 @@
         return;
       }
 
+      const frontDesc = document.getElementById('prodFrontDesc').value.trim();
+      const backFeatures = document.getElementById('prodBackFeatures').value.trim();
+      const packedDesc = packDescription(frontDesc, backFeatures);
+
       const formData = new FormData();
       formData.append('title', document.getElementById('prodTitle').value.trim());
       formData.append('category', document.getElementById('prodCategory').value);
-      formData.append('description', document.getElementById('prodDesc').value.trim());
+      formData.append('description', packedDesc);
       formData.append('image', selectedImageFile);
 
       submitBtn.disabled = true;
@@ -655,7 +747,7 @@
 
         if (data.success) {
           msgEl.style.color = '#34d399';
-          msgEl.textContent = '✅ Ürün ve görseli kalıcı olarak siteye eklendi!';
+          msgEl.textContent = '✅ Ürün ön açıklama ve arka özellikleriyle siteye eklendi!';
           document.getElementById('productForm').reset();
           resetImagePreview();
           loadAdminProducts();
@@ -697,25 +789,36 @@
 
       listEl.innerHTML = `
         <div class="admin-products-grid">
-          ${products.map(p => `
-            <div class="admin-card-wrapper">
-              <div class="admin-flip-card">
-                <div class="admin-flip-inner">
-                  <div class="admin-flip-face admin-flip-front" onclick="flipAdminCard(this, true)" title="Özellikleri görmek için tıkla">
-                    <img src="${p.image}" alt="${escapeHtml(p.title)}" />
-                  </div>
-                  <div class="admin-flip-face admin-flip-back">
-                    <strong>${escapeHtml(p.title)}</strong>
-                    <p>${escapeHtml(p.description || '')}</p>
-                    <button type="button" class="admin-flip-back-btn" onclick="flipAdminCard(this, false)">← Döndür</button>
+          ${products.map(p => {
+            const { frontDesc, backFeatures } = unpackDescription(p.description);
+            return `
+              <div class="admin-card-wrapper">
+                <div class="admin-flip-card">
+                  <div class="admin-flip-inner">
+                    <div class="admin-flip-face admin-flip-front" onclick="flipAdminCard(this, true)" title="Özellikleri görmek için tıkla">
+                      <div class="admin-img-top">
+                        <img src="${p.image}" alt="${escapeHtml(p.title)}" />
+                      </div>
+                      <div class="admin-front-content">
+                        <p class="admin-front-desc">${escapeHtml(frontDesc || 'Açıklama bulunmuyor.')}</p>
+                        <button type="button" class="admin-detail-btn" onclick="event.stopPropagation(); flipAdminCard(this, true)">
+                          Detayları İncele →
+                        </button>
+                      </div>
+                    </div>
+                    <div class="admin-flip-face admin-flip-back">
+                      <strong>${escapeHtml(p.title)}</strong>
+                      <p>${escapeHtml(backFeatures || 'Özellik bulunmuyor.')}</p>
+                      <button type="button" class="admin-flip-back-btn" onclick="flipAdminCard(this, false)">← Döndür</button>
+                    </div>
                   </div>
                 </div>
+                <div class="admin-card-actions">
+                  <button type="button" class="btn btn-danger" onclick="deleteProduct('${p._id}')">Sil</button>
+                </div>
               </div>
-              <div class="admin-card-actions">
-                <button type="button" class="btn btn-danger" onclick="deleteProduct('${p._id}')">Sil</button>
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }

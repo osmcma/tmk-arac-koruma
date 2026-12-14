@@ -709,7 +709,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* Products Showcase & Full-Fill Photo Front Flip Cards */
+    /* Products Showcase & Flip Cards */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -771,7 +771,7 @@
       color: #111827;
       border: 1px solid #e5e7eb;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -780,8 +780,6 @@
 
     .flip-front {
       position: relative;
-      height: 460px;
-      padding: 0;
       cursor: pointer;
     }
 
@@ -802,67 +800,84 @@
         0 0 22px rgba(220, 38, 38, 0.22);
     }
 
-    .flip-front .product-img-box {
+    .product-img-box {
       width: 100%;
-      height: 100%;
-      padding: 0;
-      background: #ffffff;
+      height: 230px;
+      padding: 18px;
+      background: #f3f4f6;
+      border-bottom: 1px solid #e5e7eb;
       overflow: hidden;
-      display: block;
-    }
-
-    .flip-front .product-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transform: scale(1.06);
-      transition: transform 0.45s var(--ease-smooth);
-    }
-
-    .flip-card:hover .flip-front .product-img-box img {
-      transform: scale(1.1);
-    }
-
-    .flip-front-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 26px 14px 14px;
-      background: linear-gradient(to top, rgba(9, 9, 11, 0.9) 0%, rgba(9, 9, 11, 0.45) 65%, transparent 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 2;
+    }
+
+    .product-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.4s var(--ease-smooth);
+    }
+
+    .flip-card:hover .product-img-box img {
+      transform: scale(1.05);
+    }
+
+    .flip-front-body {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #dc2626;
+    }
+
+    .product-front-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #374151;
+      white-space: pre-line;
+      word-break: break-word;
+      margin-bottom: 4px;
     }
 
     .flip-detail-btn {
+      margin-top: auto;
       width: 100%;
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      background: #111827;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 11px;
-      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.2s var(--ease-bounce);
     }
 
     .flip-detail-btn:hover {
-      background: linear-gradient(135deg, #f87171, #dc2626);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.55);
+      background: #dc2626;
+      transform: translateY(-1px);
     }
 
     .product-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: #111827;
       line-height: 1.25;
@@ -880,9 +895,17 @@
       flex-shrink: 0;
     }
 
+    .flip-back-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+
     .flip-back-desc {
       font-size: 0.86rem;
-      line-height: 1.55;
+      line-height: 1.58;
       color: #374151;
       white-space: pre-line;
       word-break: break-word;
@@ -1560,8 +1583,8 @@
         grid-template-columns: 1fr;
         gap: 18px;
       }
-      .flip-front {
-        height: 360px;
+      .product-img-box {
+        height: 205px;
       }
       .flip-back {
         padding: 14px 14px;
@@ -2022,6 +2045,23 @@
     let allProducts = [];
     let currentCategory = 'Tümü';
 
+    const DESC_SPLIT_MARKER = '\n---OZELLIKLER---\n';
+
+    function unpackDescription(rawDesc) {
+      const text = String(rawDesc || '').replace(/\r\n/g, '\n');
+      if (text.includes(DESC_SPLIT_MARKER)) {
+        const [frontPart, ...rest] = text.split(DESC_SPLIT_MARKER);
+        return {
+          frontDesc: frontPart.trim(),
+          backFeatures: rest.join(DESC_SPLIT_MARKER).trim()
+        };
+      }
+      return {
+        frontDesc: text.trim(),
+        backFeatures: text.trim()
+      };
+    }
+
     function switchSubPanel(group, panelIndex, btnEl) {
       const tabContainer = btnEl ? btnEl.closest('.guide-sub-tabs') : null;
       if (tabContainer) {
@@ -2142,23 +2182,6 @@
       syncCardHeight(card);
     }
 
-    function cleanBackDescription(desc, title) {
-      const raw = String(desc || 'Açıklama bulunmuyor.').replace(/\r\n/g, '\n');
-      const lines = raw.split('\n');
-      const normTitle = String(title || '').trim().toLocaleLowerCase('tr');
-
-      const filteredLines = lines.filter((line, idx) => {
-        const trimmed = line.trim();
-        if (!trimmed) return false;
-        const lower = trimmed.toLocaleLowerCase('tr');
-        if (idx <= 1 && normTitle && lower === normTitle) return false;
-        if (idx <= 1 && (lower === 'ürün adi ve özellikleri' || lower === 'ürün adı ve özellikleri')) return false;
-        return true;
-      });
-
-      return (filteredLines.length ? filteredLines : lines.filter(l => l.trim())).join('\n');
-    }
-
     async function loadProducts() {
       try {
         const res = await fetch('/api/products');
@@ -2189,16 +2212,21 @@
 
       grid.innerHTML = filtered.map((prod, idx) => {
         const safeTitle = escapeHtml(prod.title);
-        const safeBackDesc = escapeHtml(cleanBackDescription(prod.description, prod.title));
+        const safeCat = escapeHtml(prod.category || 'TMK ÜRÜN');
+        const { frontDesc, backFeatures } = unpackDescription(prod.description);
+        const safeFrontDesc = escapeHtml(frontDesc || 'Açıklama bulunmuyor.');
+        const safeBackFeatures = escapeHtml(backFeatures || 'Özellik bulunmuyor.');
 
         return `
           <div class="flip-card reveal" style="transition-delay: ${Math.min(idx * 0.08, 0.32)}s">
             <div class="flip-card-inner">
-              <div class="flip-face flip-front" onclick="flipProductCard(this, true)" title="Detayları incelemek için tıkla">
+              <div class="flip-face flip-front" onclick="flipProductCard(this, true)" title="Özellikleri incelemek için tıkla">
                 <div class="product-img-box">
                   <img src="${prod.image}" alt="${safeTitle}" />
                 </div>
-                <div class="flip-front-bar">
+                <div class="flip-front-body">
+                  <span class="product-kicker">${safeCat}</span>
+                  <p class="product-front-desc">${safeFrontDesc}</p>
                   <button type="button" class="flip-detail-btn" onclick="event.stopPropagation(); flipProductCard(this, true)">
                     Detayları İncele →
                   </button>
@@ -2206,9 +2234,13 @@
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-back-header">
+                  <span class="product-kicker">${safeCat}</span>
                   <h3 class="product-title">${safeTitle}</h3>
                 </div>
-                <p class="flip-back-desc">${safeBackDesc}</p>
+                <div style="margin: 12px 0; flex: 1;">
+                  <span class="flip-back-label">Özellikler</span>
+                  <p class="flip-back-desc" style="margin: 6px 0 0;">${safeBackFeatures}</p>
+                </div>
                 <div class="flip-back-footer">
                   <button type="button" class="flip-back-btn" onclick="flipProductCard(this, false)">
                     ← Kartı Çevir
