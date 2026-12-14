@@ -24,6 +24,8 @@
       --border-red: rgba(239, 68, 68, 0.38);
       --danger: #ef4444;
       --success: #10b981;
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -301,84 +303,135 @@
     .preview-box {
       margin-top: 10px;
       width: 100%;
-      height: 190px;
+      height: 220px;
       border-radius: 14px;
       border: 1px dashed var(--border-red);
-      background: var(--bg-input);
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      color: var(--text-muted);
+      color: #6b7280;
       font-size: 0.85rem;
+      padding: 12px;
     }
 
     .preview-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Admin Ürün Önizleme Kartları - Ön Yüz Sadece Fotoğraf, Tıklayınca Döner */
+    .admin-products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .admin-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-flip-card {
+      position: relative;
+      height: 230px;
+      perspective: 1200px;
+    }
+
+    .admin-flip-inner {
+      position: relative;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-bounce);
     }
 
-    .list-item {
+    .admin-flip-card.flipped .admin-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .admin-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .admin-flip-front {
+      background: #ffffff;
+      padding: 12px;
       display: flex;
       align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .admin-flip-front img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .admin-flip-back {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      color: #111827;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 12px;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      gap: 8px;
     }
 
-    .list-item:hover {
-      border-color: var(--border-red);
-      background: var(--bg-card-elevated);
-    }
-
-    .list-item-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .thumb {
-      width: 64px;
-      height: 64px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #19111d;
-      border: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .item-cat-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #fca5a5;
-      background: var(--red-soft);
-      border: 1px solid rgba(239, 68, 68, 0.28);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 4px;
+    .admin-flip-back strong {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #111827;
       text-transform: uppercase;
+      line-height: 1.25;
     }
 
-    .list-item strong {
-      display: block;
-      font-size: 0.96rem;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-
-    .list-item small {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      display: block;
+    .admin-flip-back p {
+      font-size: 0.74rem;
       line-height: 1.4;
+      color: #374151;
+      overflow-y: auto;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .admin-flip-back-btn {
+      align-self: flex-end;
+      background: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .admin-flip-back-btn:hover {
+      background: #dc2626;
+    }
+
+    .admin-card-actions {
+      display: flex;
+      justify-content: flex-end;
     }
 
     .msg {
@@ -619,6 +672,16 @@
       }
     });
 
+    function flipAdminCard(el, forceState) {
+      const card = el.closest ? el.closest('.admin-flip-card') : el;
+      if (!card) return;
+      if (typeof forceState === 'boolean') {
+        card.classList.toggle('flipped', forceState);
+      } else {
+        card.classList.toggle('flipped');
+      }
+    }
+
     async function loadAdminProducts() {
       const res = await fetch('/api/products');
       const data = await res.json();
@@ -632,19 +695,29 @@
         return;
       }
 
-      listEl.innerHTML = products.map(p => `
-        <div class="list-item">
-          <div class="list-item-left">
-            <img class="thumb" src="${p.image}" alt="${escapeHtml(p.title)}" />
-            <div>
-              <span class="item-cat-tag">${escapeHtml(p.category)}</span>
-              <strong>${escapeHtml(p.title)}</strong>
-              <small>${escapeHtml(p.description.slice(0, 85))}${p.description.length > 85 ? '...' : ''}</small>
+      listEl.innerHTML = `
+        <div class="admin-products-grid">
+          ${products.map(p => `
+            <div class="admin-card-wrapper">
+              <div class="admin-flip-card">
+                <div class="admin-flip-inner">
+                  <div class="admin-flip-face admin-flip-front" onclick="flipAdminCard(this, true)" title="Özellikleri görmek için tıkla">
+                    <img src="${p.image}" alt="${escapeHtml(p.title)}" />
+                  </div>
+                  <div class="admin-flip-face admin-flip-back">
+                    <strong>${escapeHtml(p.title)}</strong>
+                    <p>${escapeHtml(p.description || '')}</p>
+                    <button type="button" class="admin-flip-back-btn" onclick="flipAdminCard(this, false)">← Döndür</button>
+                  </div>
+                </div>
+              </div>
+              <div class="admin-card-actions">
+                <button type="button" class="btn btn-danger" onclick="deleteProduct('${p._id}')">Sil</button>
+              </div>
             </div>
-          </div>
-          <button class="btn btn-danger" onclick="deleteProduct('${p._id}')">Sil</button>
+          `).join('')}
         </div>
-      `).join('');
+      `;
     }
 
     async function deleteProduct(id) {

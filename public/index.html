@@ -709,7 +709,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* Products Showcase & White Flip Cards */
+    /* Products Showcase & Photo-Only Front Flip Cards */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -780,14 +780,15 @@
 
     .flip-front {
       position: relative;
-      min-height: 520px;
+      min-height: 440px;
+      cursor: pointer;
     }
 
     .flip-back {
       position: absolute;
       inset: 0;
       transform: rotateY(180deg);
-      padding: 16px 16px;
+      padding: 18px 18px;
       background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
       color: #111827;
       justify-content: space-between;
@@ -802,11 +803,11 @@
 
     .flip-front .product-img-box {
       width: 100%;
-      height: 225px;
-      padding: 18px 18px 10px;
+      height: 100%;
+      min-height: 440px;
+      padding: 20px;
       background: #ffffff;
       overflow: hidden;
-      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -814,135 +815,55 @@
 
     .flip-front .product-img-box img {
       max-width: 100%;
-      max-height: 100%;
+      max-height: 400px;
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
-      transition: transform 0.5s var(--ease-smooth);
+      transition: transform 0.45s var(--ease-smooth);
     }
 
     .flip-card:hover .flip-front .product-img-box img {
-      transform: scale(1.04);
-    }
-
-    .flip-front .product-body {
-      padding: 14px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      background: #ffffff;
-    }
-
-    .product-cat {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #dc2626;
-      text-transform: uppercase;
-      letter-spacing: 0.85px;
-      margin-bottom: 4px;
+      transform: scale(1.03);
     }
 
     .product-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.22rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #111827;
       line-height: 1.25;
       letter-spacing: -0.015em;
       text-transform: uppercase;
       word-break: break-word;
-      margin-bottom: 9px;
-    }
-
-    .product-summary {
-      font-size: 0.89rem;
-      line-height: 1.52;
-      color: #4b5563;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .product-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .product-tag {
-      background: #f3f4f6;
-      color: #374151;
-      border: 1px solid #e5e7eb;
-      border-radius: 7px;
-      padding: 4px 9px;
-      font-size: 0.77rem;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-
-    .product-details-trigger {
-      margin-top: auto;
-      padding-top: 11px;
-      border-top: 1px solid #f1f5f9;
-      background: transparent;
-      border-left: none;
-      border-right: none;
-      border-bottom: none;
-      color: #dc2626;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      cursor: pointer;
-      width: fit-content;
-      transition: color 0.2s ease, transform 0.25s var(--ease-bounce);
-    }
-
-    .product-details-trigger:hover {
-      color: #991b1b;
-      transform: translateX(3px);
     }
 
     .flip-back-header {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding-bottom: 7px;
+      gap: 4px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
       flex-shrink: 0;
     }
 
-    .flip-back-header .product-title {
-      font-size: 1.02rem;
-      margin-bottom: 0;
-    }
-
     .flip-back-desc {
-      font-size: 0.76rem;
-      line-height: 1.38;
+      font-size: 0.84rem;
+      line-height: 1.5;
       color: #374151;
       white-space: pre-line;
       word-break: break-word;
       overflow: visible;
-      margin: 7px 0;
+      margin: 12px 0;
       flex: 1;
     }
 
     .flip-back-footer {
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid #e5e7eb;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 10px;
       flex-shrink: 0;
     }
@@ -952,9 +873,9 @@
       color: #ffffff;
       border: none;
       border-radius: 9px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.2s ease;
@@ -1606,72 +1527,20 @@
         grid-template-columns: 1fr;
         gap: 18px;
       }
-      .flip-front {
-        flex-direction: row;
-        align-items: stretch;
+      .flip-front,
+      .flip-front .product-img-box {
         min-height: 320px;
       }
-      .flip-front .product-img-box {
-        width: 36%;
-        min-width: 112px;
-        max-width: 145px;
-        height: auto;
-        padding: 14px 8px 14px 12px;
-        border-right: 1px solid #f3f4f6;
-      }
       .flip-front .product-img-box img {
-        max-height: 260px;
-        width: auto;
-        max-width: 100%;
-      }
-      .flip-front .product-body {
-        width: 64%;
-        padding: 15px 14px 15px 14px;
-        text-align: center;
-        align-items: center;
-      }
-      .product-cat {
-        font-size: 0.66rem;
-        letter-spacing: 0.7px;
-        margin-bottom: 4px;
-      }
-      .product-title {
-        font-size: 1rem;
-        line-height: 1.24;
-        margin-bottom: 7px;
-      }
-      .product-summary {
-        font-size: 0.79rem;
-        line-height: 1.44;
-        -webkit-line-clamp: 3;
-        margin-bottom: 10px;
-      }
-      .product-tags {
-        justify-content: center;
-        gap: 6px;
-        margin-bottom: 11px;
-      }
-      .product-tag {
-        font-size: 0.7rem;
-        padding: 4px 8px;
-        border-radius: 6px;
-      }
-      .product-details-trigger {
-        width: 100%;
-        justify-content: center;
-        padding-top: 9px;
-        font-size: 0.75rem;
+        max-height: 280px;
       }
       .flip-back {
-        padding: 14px 13px;
-      }
-      .flip-back-header .product-title {
-        font-size: 0.94rem;
+        padding: 14px 14px;
       }
       .flip-back-desc {
-        font-size: 0.72rem;
-        line-height: 1.35;
-        margin: 6px 0;
+        font-size: 0.78rem;
+        line-height: 1.42;
+        margin: 8px 0;
       }
       .guide-band {
         padding: 14px;
@@ -1930,7 +1799,7 @@
     <div class="section-header reveal">
       <span class="pill">ÜRÜN KATALOĞU</span>
       <h2>Ürünlerimiz</h2>
-      <p>Aracınız için özenle seçilmiş kategorilere göz atın; detayları görmek için <strong>Ürün Detayları</strong> alanına tıklayın.</p>
+      <p>Aracınız için özenle seçilmiş kategorilere göz atın; özelliklerini görmek için fotoğrafa tıklayın.</p>
     </div>
 
     <div class="category-grid reveal" style="margin-bottom: 24px;">
@@ -2254,50 +2123,11 @@
         if (!trimmed) return false;
         const lower = trimmed.toLocaleLowerCase('tr');
         if (idx <= 1 && normTitle && lower === normTitle) return false;
-        if (idx <= 1 && lower === 'ürün adi ve özellikleri' || lower === 'ürün adı ve özellikleri') return false;
+        if (idx <= 1 && (lower === 'ürün adi ve özellikleri' || lower === 'ürün adı ve özellikleri')) return false;
         return true;
       });
 
       return (filteredLines.length ? filteredLines : lines.filter(l => l.trim())).join('\n');
-    }
-
-    function extractCardTags(prod) {
-      const combined = `${prod.title || ''} ${prod.category || ''} ${prod.description || ''}`.toLocaleLowerCase('tr');
-      const tags = [];
-
-      const micronMatch = combined.match(/\b(\d{2,3})\s*mikron\b/i);
-      if (micronMatch) {
-        tags.push(`${micronMatch[1]} mikron`);
-      }
-
-      if (combined.includes('tpu')) tags.push('TPU');
-      if (combined.includes('kendini yenile') || combined.includes('self-healing')) tags.push('Kendini yenileyen yüzey');
-      if (combined.includes('hidrofob')) tags.push('Hidrofobik');
-      if (combined.includes('ashland')) tags.push('Ashland tutkal');
-      if (combined.includes('uv')) tags.push('UV koruma');
-      if (combined.includes('ısı')) tags.push('Isı yalıtımı');
-
-      if (!tags.length) {
-        if (combined.includes('cam film')) {
-          tags.push('Isı ve UV koruma', 'Net görüş');
-        } else {
-          tags.push('Boya koruma', 'Yüksek parlaklık');
-        }
-      }
-
-      return tags.slice(0, 4);
-    }
-
-    function formatCategoryLabel(category, title, desc) {
-      const text = `${category || ''} ${title || ''} ${desc || ''}`.toLocaleLowerCase('tr');
-      const baseCat = (category || 'ÜRÜN').toLocaleUpperCase('tr');
-      if (text.includes('renk değiş') || text.includes('color change')) {
-        return `${baseCat} · RENK DEĞİŞİMİ`;
-      }
-      if (text.includes('tpu')) {
-        return `${baseCat} · TPU`;
-      }
-      return baseCat;
     }
 
     async function loadProducts() {
@@ -2330,33 +2160,18 @@
 
       grid.innerHTML = filtered.map((prod, idx) => {
         const safeTitle = escapeHtml(prod.title);
-        const safeCat = escapeHtml(formatCategoryLabel(prod.category, prod.title, prod.description));
-        const safeSummary = escapeHtml(prod.description || 'Açıklama bulunmuyor.');
         const safeBackDesc = escapeHtml(cleanBackDescription(prod.description, prod.title));
-        const tagsHtml = extractCardTags(prod)
-          .map(tag => `<span class="product-tag">${escapeHtml(tag)}</span>`)
-          .join('');
 
         return `
           <div class="flip-card reveal" style="transition-delay: ${Math.min(idx * 0.08, 0.32)}s">
             <div class="flip-card-inner">
-              <div class="flip-face flip-front">
+              <div class="flip-face flip-front" onclick="flipProductCard(this, true)" title="Özellikleri görmek için tıkla">
                 <div class="product-img-box">
                   <img src="${prod.image}" alt="${safeTitle}" />
-                </div>
-                <div class="product-body">
-                  <span class="product-cat">${safeCat}</span>
-                  <h3 class="product-title">${safeTitle}</h3>
-                  <p class="product-summary">${safeSummary}</p>
-                  <div class="product-tags">${tagsHtml}</div>
-                  <button type="button" class="product-details-trigger" onclick="flipProductCard(this, true)">
-                    ÜRÜN DETAYLARI →
-                  </button>
                 </div>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-back-header">
-                  <span class="product-cat">${safeCat}</span>
                   <h3 class="product-title">${safeTitle}</h3>
                 </div>
                 <p class="flip-back-desc">${safeBackDesc}</p>
