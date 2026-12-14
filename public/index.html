@@ -709,7 +709,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* Products Showcase & Flip Cards */
+    /* Products Showcase & Tall Patterned-Border Flip Cards (White Interior) */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -742,20 +742,22 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 26px;
       align-items: start;
     }
 
     .flip-card {
       position: relative;
       perspective: 1400px;
+      min-height: 540px;
       transition: height 0.35s var(--ease-smooth);
     }
 
     .flip-card-inner {
       position: relative;
       width: 100%;
+      height: 100%;
       transform-style: preserve-3d;
       transition: transform 0.72s var(--ease-bounce);
     }
@@ -764,18 +766,44 @@
       transform: rotateY(180deg);
     }
 
+    /* Dış çerçeve desenli, içi tamamen beyaz kart yüzleri */
     .flip-face {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: #ffffff;
+      background-color: #ffffff;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(220, 38, 38, 0.14) 0px,
+          rgba(220, 38, 38, 0.14) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(17, 24, 39, 0.12) 0px,
+          rgba(17, 24, 39, 0.12) 2px,
+          transparent 2px,
+          transparent 10px
+        );
       color: #111827;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      border-radius: 22px;
+      padding: 6px;
+      border: 1.5px solid rgba(239, 68, 68, 0.58);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+      border-radius: 24px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+
+    .flip-face-surface {
+      background: #ffffff;
+      border-radius: 19px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .flip-front {
@@ -785,26 +813,31 @@
 
     .flip-back {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
       transform: rotateY(180deg);
+    }
+
+    .flip-back .flip-face-surface {
       padding: 20px 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
-      color: #111827;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
       justify-content: space-between;
     }
 
     .flip-card:hover .flip-face {
-      border-color: rgba(220, 38, 38, 0.45);
+      border-color: #ef4444;
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.38),
-        0 0 22px rgba(220, 38, 38, 0.22);
+        0 20px 44px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(220, 38, 38, 0.28);
     }
 
+    /* Daha büyük ve iddialı ürün fotoğraf alanı */
     .product-img-box {
       width: 100%;
-      height: 230px;
-      padding: 18px;
-      background: #f3f4f6;
+      height: 280px;
+      padding: 10px;
+      background: #f8fafc;
       border-bottom: 1px solid #e5e7eb;
       overflow: hidden;
       display: flex;
@@ -813,25 +846,25 @@
     }
 
     .product-img-box img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       display: block;
+      border-radius: 12px;
       transition: transform 0.4s var(--ease-smooth);
     }
 
     .flip-card:hover .product-img-box img {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     .flip-front-body {
-      padding: 18px 18px 16px;
+      padding: 18px 18px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       flex: 1;
+      min-height: 246px;
     }
 
     .product-kicker {
@@ -843,12 +876,12 @@
     }
 
     .product-front-desc {
-      font-size: 0.88rem;
-      line-height: 1.55;
+      font-size: 0.92rem;
+      line-height: 1.62;
       color: #374151;
       white-space: pre-line;
       word-break: break-word;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .flip-detail-btn {
@@ -857,10 +890,10 @@
       background: #111827;
       color: #ffffff;
       border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 11px;
+      padding: 12px 16px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -877,7 +910,7 @@
 
     .product-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #111827;
       line-height: 1.25;
@@ -896,7 +929,7 @@
     }
 
     .flip-back-label {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -904,18 +937,20 @@
     }
 
     .flip-back-desc {
-      font-size: 0.86rem;
-      line-height: 1.58;
-      color: #374151;
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: #1f2937;
       white-space: pre-line;
       word-break: break-word;
-      overflow: visible;
+      overflow-y: auto;
+      max-height: 460px;
+      padding-right: 4px;
       margin: 12px 0;
       flex: 1;
     }
 
     .flip-back-footer {
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid #e5e7eb;
       display: flex;
       align-items: center;
@@ -928,10 +963,10 @@
       background: #111827;
       color: #ffffff;
       border: none;
-      border-radius: 9px;
-      padding: 8px 14px;
+      border-radius: 10px;
+      padding: 9px 15px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.2s ease;
@@ -1581,18 +1616,27 @@
       }
       .products-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 20px;
+      }
+      .flip-card {
+        min-height: 490px;
       }
       .product-img-box {
-        height: 205px;
+        height: 245px;
+        padding: 8px;
       }
-      .flip-back {
-        padding: 14px 14px;
+      .flip-front-body {
+        padding: 15px 14px 16px;
+        min-height: 225px;
+      }
+      .flip-back .flip-face-surface {
+        padding: 15px 14px;
       }
       .flip-back-desc {
-        font-size: 0.78rem;
-        line-height: 1.42;
-        margin: 8px 0;
+        font-size: 0.84rem;
+        line-height: 1.52;
+        max-height: 390px;
+        margin: 10px 0;
       }
       .guide-band {
         padding: 14px;
@@ -2160,11 +2204,11 @@
       if (!card) return;
       const front = card.querySelector('.flip-front');
       const back = card.querySelector('.flip-back');
-      const isFlipped = card.classList.contains('flipped');
-      const activeFace = isFlipped ? back : front;
-      if (activeFace) {
-        card.style.height = `${activeFace.scrollHeight}px`;
-      }
+      const frontH = front ? front.scrollHeight : 0;
+      const backH = back ? back.scrollHeight : 0;
+      const minTallH = window.innerWidth <= 780 ? 490 : 540;
+      const targetH = Math.max(minTallH, frontH, backH);
+      card.style.height = `${targetH}px`;
     }
 
     function syncAllCardsHeight() {
@@ -2221,30 +2265,34 @@
           <div class="flip-card reveal" style="transition-delay: ${Math.min(idx * 0.08, 0.32)}s">
             <div class="flip-card-inner">
               <div class="flip-face flip-front" onclick="flipProductCard(this, true)" title="Özellikleri incelemek için tıkla">
-                <div class="product-img-box">
-                  <img src="${prod.image}" alt="${safeTitle}" />
-                </div>
-                <div class="flip-front-body">
-                  <span class="product-kicker">${safeCat}</span>
-                  <p class="product-front-desc">${safeFrontDesc}</p>
-                  <button type="button" class="flip-detail-btn" onclick="event.stopPropagation(); flipProductCard(this, true)">
-                    Detayları İncele →
-                  </button>
+                <div class="flip-face-surface">
+                  <div class="product-img-box">
+                    <img src="${prod.image}" alt="${safeTitle}" />
+                  </div>
+                  <div class="flip-front-body">
+                    <span class="product-kicker">${safeCat}</span>
+                    <p class="product-front-desc">${safeFrontDesc}</p>
+                    <button type="button" class="flip-detail-btn" onclick="event.stopPropagation(); flipProductCard(this, true)">
+                      Detayları İncele →
+                    </button>
+                  </div>
                 </div>
               </div>
               <div class="flip-face flip-back">
-                <div class="flip-back-header">
-                  <span class="product-kicker">${safeCat}</span>
-                  <h3 class="product-title">${safeTitle}</h3>
-                </div>
-                <div style="margin: 12px 0; flex: 1;">
-                  <span class="flip-back-label">Özellikler</span>
-                  <p class="flip-back-desc" style="margin: 6px 0 0;">${safeBackFeatures}</p>
-                </div>
-                <div class="flip-back-footer">
-                  <button type="button" class="flip-back-btn" onclick="flipProductCard(this, false)">
-                    ← Kartı Çevir
-                  </button>
+                <div class="flip-face-surface">
+                  <div class="flip-back-header">
+                    <span class="product-kicker">${safeCat}</span>
+                    <h3 class="product-title">${safeTitle}</h3>
+                  </div>
+                  <div style="margin: 12px 0; flex: 1; display: flex; flex-direction: column;">
+                    <span class="flip-back-label">Özellikler</span>
+                    <p class="flip-back-desc" style="margin: 6px 0 0;">${safeBackFeatures}</p>
+                  </div>
+                  <div class="flip-back-footer">
+                    <button type="button" class="flip-back-btn" onclick="flipProductCard(this, false)">
+                      ← Kartı Çevir
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
