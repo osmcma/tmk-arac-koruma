@@ -709,7 +709,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
-    /* Products Showcase & Photo-Only Front Flip Cards */
+    /* Products Showcase & Full-Fill Photo Front Flip Cards */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -780,7 +780,8 @@
 
     .flip-front {
       position: relative;
-      min-height: 440px;
+      height: 460px;
+      padding: 0;
       cursor: pointer;
     }
 
@@ -788,7 +789,7 @@
       position: absolute;
       inset: 0;
       transform: rotateY(180deg);
-      padding: 18px 18px;
+      padding: 20px 18px;
       background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
       color: #111827;
       justify-content: space-between;
@@ -804,27 +805,59 @@
     .flip-front .product-img-box {
       width: 100%;
       height: 100%;
-      min-height: 440px;
-      padding: 20px;
+      padding: 0;
       background: #ffffff;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
     }
 
     .flip-front .product-img-box img {
-      max-width: 100%;
-      max-height: 400px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       display: block;
+      transform: scale(1.06);
       transition: transform 0.45s var(--ease-smooth);
     }
 
     .flip-card:hover .flip-front .product-img-box img {
-      transform: scale(1.03);
+      transform: scale(1.1);
+    }
+
+    .flip-front-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 14px 14px;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.9) 0%, rgba(9, 9, 11, 0.45) 65%, transparent 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .flip-detail-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s ease, background 0.2s ease;
+    }
+
+    .flip-detail-btn:hover {
+      background: linear-gradient(135deg, #f87171, #dc2626);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.55);
     }
 
     .product-title {
@@ -848,8 +881,8 @@
     }
 
     .flip-back-desc {
-      font-size: 0.84rem;
-      line-height: 1.5;
+      font-size: 0.86rem;
+      line-height: 1.55;
       color: #374151;
       white-space: pre-line;
       word-break: break-word;
@@ -1527,12 +1560,8 @@
         grid-template-columns: 1fr;
         gap: 18px;
       }
-      .flip-front,
-      .flip-front .product-img-box {
-        min-height: 320px;
-      }
-      .flip-front .product-img-box img {
-        max-height: 280px;
+      .flip-front {
+        height: 360px;
       }
       .flip-back {
         padding: 14px 14px;
@@ -1799,7 +1828,7 @@
     <div class="section-header reveal">
       <span class="pill">ÜRÜN KATALOĞU</span>
       <h2>Ürünlerimiz</h2>
-      <p>Aracınız için özenle seçilmiş kategorilere göz atın; özelliklerini görmek için fotoğrafa tıklayın.</p>
+      <p>Aracınız için özenle seçilmiş kategorilere göz atın; detayları incelemek için karta veya butona tıklayın.</p>
     </div>
 
     <div class="category-grid reveal" style="margin-bottom: 24px;">
@@ -2165,9 +2194,14 @@
         return `
           <div class="flip-card reveal" style="transition-delay: ${Math.min(idx * 0.08, 0.32)}s">
             <div class="flip-card-inner">
-              <div class="flip-face flip-front" onclick="flipProductCard(this, true)" title="Özellikleri görmek için tıkla">
+              <div class="flip-face flip-front" onclick="flipProductCard(this, true)" title="Detayları incelemek için tıkla">
                 <div class="product-img-box">
                   <img src="${prod.image}" alt="${safeTitle}" />
+                </div>
+                <div class="flip-front-bar">
+                  <button type="button" class="flip-detail-btn" onclick="event.stopPropagation(); flipProductCard(this, true)">
+                    Detayları İncele →
+                  </button>
                 </div>
               </div>
               <div class="flip-face flip-back">
